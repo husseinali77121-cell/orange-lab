@@ -1,0 +1,23 @@
+(function(){
+var HOURS={0:"9 ص – 10 م",1:"9 ص – 10 م",2:"9 ص – 10 م",3:"9 ص – 10 م",4:null,5:null,6:"9 ص – 10 م"};
+var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var MAPS="https://maps.app.goo.gl/XR1kcfeN1XJ36i3J7";
+var ADDR="معمل أورانج للتحاليل الطبية – الحصري – المحور المركزي – لاسيتيه مول – بجوار خير زمان وصيدلية العزبي – أعلى تاكي والراضي للمكسرات – مدخل العمارة خلف الراضي (في الممر أول يمين) – واتساب/اتصال 01032847185";
+var t=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"})).getDay();
+document.querySelectorAll(".js-hours").forEach(function(tb){
+  tb.innerHTML=[6,0,1,2,3,4,5].map(function(d){var h=HOURS[d];return '<tr class="'+(d===t?'today':'')+'"><td>'+DAYS[d]+(d===t?' (النهارده)':'')+'</td><td class="'+(h?'':'closed')+'">'+(h||'مغلق')+'</td></tr>';}).join("");
+});
+document.querySelectorAll(".js-map-load").forEach(function(b){b.onclick=function(){
+  var m=b.closest(".js-map");m.innerHTML='<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة معمل أورانج" src="https://maps.google.com/maps?q='+encodeURIComponent(m.dataset.q)+'&z=17&hl=ar&output=embed"></iframe>';};});
+document.querySelectorAll(".js-copy").forEach(function(b){b.onclick=function(){
+  var txt=ADDR+"\n"+MAPS;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent="✅ تم النسخ";setTimeout(function(){b.textContent="📋 نسخ العنوان"},2000)},function(){prompt("انسخ العنوان:",txt)});};});
+document.querySelectorAll(".js-share").forEach(function(b){b.onclick=function(){
+  var d={title:"معمل أورانج – لاسيتيه مول",text:ADDR,url:MAPS};
+  if(navigator.share){navigator.share(d).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(ADDR+"\n"+MAPS),"_blank")}};});
+var s=document.querySelector(".js-search");
+if(s){var rows=[].slice.call(document.querySelectorAll(".js-list .trow")),empty=document.querySelector(".js-empty");
+  var norm=function(x){return x.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim()};
+  s.addEventListener("input",function(){var q=norm(s.value),n=0;rows.forEach(function(r){var ok=!q||norm(r.dataset.s).indexOf(q)>-1;r.style.display=ok?"":"none";if(ok)n++});empty.hidden=n>0;});}
+document.querySelectorAll(".links a").forEach(function(a){a.addEventListener("click",function(){document.body.classList.remove("menu-open")})});
+document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()});
+})();
