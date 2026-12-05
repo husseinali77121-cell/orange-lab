@@ -114,3 +114,5 @@ a.trow:hover{border-color:var(--o)}.trow .ic{font-size:1.5rem}.tn{flex:1;display
 .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:12px;text-decoration:none;font-weight:700}
 .mbar svg{width:20px;height:20px}.b-wa{background:#25D366;color:#fff}.b-dir{background:var(--os);color:var(--od)}.b-tel{background:#F2F2F2;color:var(--ink)}
 @media(min-width:860px){.mbar{display:none}}
+.nap{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 14px;margin:14px 0 0!important;color:var(--ink)!important;font-weight:600;font-size:.98rem!important}
+.nap a{color:var(--od);text-decoration:none;font-weight:800}
