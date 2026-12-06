@@ -22,5 +22,6 @@ if(s){var rows=[].slice.call(document.querySelectorAll(".js-list .trow")),empty=
   var norm=function(x){return x.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim()};
   s.addEventListener("input",function(){var q=norm(s.value),n=0;rows.forEach(function(r){var ok=!q||norm(r.dataset.s).indexOf(q)>-1;r.style.display=ok?"":"none";if(ok)n++});empty.hidden=n>0;});}
 document.querySelectorAll(".links a").forEach(function(a){a.addEventListener("click",function(){document.body.classList.remove("menu-open")})});
+document.querySelectorAll(".js-rv-more").forEach(function(b){b.onclick=function(){var g=document.querySelector(".js-rvs");g.classList.add("open");b.parentNode.style.display="none";};});
 document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()});
 })();
