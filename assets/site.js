@@ -7,8 +7,11 @@ var t=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"})).get
 document.querySelectorAll(".js-hours").forEach(function(tb){
   tb.innerHTML=[6,0,1,2,3,4,5].map(function(d){var h=HOURS[d];return '<tr class="'+(d===t?'today':'')+'"><td>'+DAYS[d]+(d===t?' (النهارده)':'')+'</td><td class="'+(h?'':'closed')+'">'+(h||'مغلق')+'</td></tr>';}).join("");
 });
-document.querySelectorAll(".js-map-load").forEach(function(b){b.onclick=function(){
-  var m=b.closest(".js-map");m.innerHTML='<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة معمل أورانج" src="https://maps.google.com/maps?q='+encodeURIComponent(m.dataset.q)+'&z=17&hl=ar&output=embed"></iframe>';};});
+function loadMap(m){if(m.dataset.done)return;m.dataset.done=1;m.innerHTML='<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة معمل أورانج" src="https://maps.google.com/maps?q='+encodeURIComponent(m.dataset.q)+'&z=17&hl=ar&output=embed"></iframe>';}
+var maps=[].slice.call(document.querySelectorAll(".js-map"));
+maps.forEach(function(m){var b=m.querySelector(".js-map-load");if(b)b.onclick=function(){loadMap(m)};});
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){loadMap(e.target);io.unobserve(e.target)}})},{rootMargin:"300px"});maps.forEach(function(m){io.observe(m)});}
+else maps.forEach(loadMap);
 document.querySelectorAll(".js-copy").forEach(function(b){b.onclick=function(){
   var txt=ADDR+"\n"+MAPS;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent="✅ تم النسخ";setTimeout(function(){b.textContent="📋 نسخ العنوان"},2000)},function(){prompt("انسخ العنوان:",txt)});};});
 document.querySelectorAll(".js-share").forEach(function(b){b.onclick=function(){
