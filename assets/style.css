@@ -132,3 +132,14 @@ a.trow:hover{border-color:var(--o)}.trow .ic{font-size:1.5rem}.tn{flex:1;display
 .doc-vid{text-align:center}.doc-vid video{width:100%;max-width:320px;height:auto;aspect-ratio:3/4;border-radius:var(--r);background:#000;display:block;margin:0 auto}
 .doc-vid small{color:var(--mu)}
 .grid2>*{min-width:0}
+
+/* reviews */
+.rvs{display:grid;gap:12px;grid-auto-flow:column;grid-auto-columns:85%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+@media(min-width:760px){.rvs{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,1fr);overflow:visible}}
+.rv{margin:0;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.rv-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rv-av{width:34px;height:34px;border-radius:50%;background:var(--os);color:var(--od);display:grid;place-items:center;font-weight:800}
+.rv-st{color:#F5B301;letter-spacing:1px;margin-inline-start:auto}
+.rv blockquote{margin:0;line-height:1.75;font-size:.95rem;flex:1}
+.rv blockquote[dir=ltr]{text-align:left}
+.rv figcaption{font-size:.78rem;color:var(--mu)}
