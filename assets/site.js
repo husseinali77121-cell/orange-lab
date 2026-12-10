@@ -24,4 +24,13 @@ if(s){var rows=[].slice.call(document.querySelectorAll(".js-list .trow")),empty=
 document.querySelectorAll(".links a").forEach(function(a){a.addEventListener("click",function(){document.body.classList.remove("menu-open")})});
 document.querySelectorAll(".js-rv-more").forEach(function(b){b.onclick=function(){var g=document.querySelector(".js-rvs");g.classList.add("open");b.parentNode.style.display="none";};});
 document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()});
+/* privacy-safe click events: sends only an event name + page path, never test names, phone numbers or text.
+   Works only if an analytics tool (gtag / plausible / dataLayer) is added to the page later. */
+function track(n){try{var p=location.pathname;if(window.gtag)gtag("event",n,{page_path:p});if(window.plausible)plausible(n,{props:{path:p}});if(window.dataLayer)dataLayer.push({event:n,page_path:p});}catch(e){}}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"",n=a.getAttribute("data-ev");
+  if(!n){if(h.indexOf("wa.me")>-1){n=a.closest(".mbar")?"whatsapp_sticky":a.closest(".hero")?"whatsapp_hero":a.closest(".links")?"whatsapp_nav":a.closest(".foot")?"whatsapp_footer":"whatsapp_click"}
+  else if(h.indexOf("tel:")===0)n="call_click";else if(h.indexOf("maps.app.goo.gl")>-1)n="map_click";}
+  if(n)track(n);},true);
+var sq=document.querySelector(".js-search"),sd=0;if(sq)sq.addEventListener("input",function(){if(!sd){sd=1;track("tests_search_used")}});
+var rv=document.getElementById("reviews");if(rv&&"IntersectionObserver" in window){var ro=new IntersectionObserver(function(es){if(es[0].isIntersecting){track("reviews_viewed");ro.disconnect()}});ro.observe(rv);}
 })();
