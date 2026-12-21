@@ -1,3 +1,4 @@
+import { sharing } from "@/lib/sharing";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -7,11 +8,12 @@ import { getTests } from "@/lib/data";
 import { WA, waLink } from "@/lib/site";
 
 
+const pageTitle = "دليل التحاليل الطبية في 6 أكتوبر";
+const pageDescription = "ابحث عن التحليل واعرف نوع العينة وهل يحتاج صيام ولا لأ: صورة دم كاملة، السكر التراكمي، الغدة الدرقية، فيتامين د، وظائف الكبد والكلى، صورة الدهون، ومزارع البول. معمل أورانج – الحصري، 6 أكتوبر.";
 export const metadata: Metadata = {
-  title: "دليل التحاليل الطبية في 6 أكتوبر",
-  description:
-    "ابحث عن التحليل واعرف نوع العينة وهل يحتاج صيام ولا لأ: صورة دم كاملة، السكر التراكمي، الغدة الدرقية، فيتامين د، وظائف الكبد والكلى، صورة الدهون، ومزارع البول. معمل أورانج – الحصري، 6 أكتوبر.",
-  alternates: { canonical: "/tests" },
+  title: pageTitle,
+  description: pageDescription,
+  ...sharing("/tests", pageTitle, pageDescription),
 };
 
 export default async function TestsPage() {

@@ -9,7 +9,7 @@ import { ReviewCard, ReviewSummary, Stars } from "@/components/ReviewBits";
 import { FASTING_META } from "@/lib/booking";
 import { HOME_VISIT_STEPS, WHY_US } from "@/lib/content";
 import { getReviews, getTests, getFaqs, profileRatingSummary } from "@/lib/data";
-import { getOpenState } from "@/lib/hours";
+import { LiveHours } from "@/components/LiveHours";
 import { DIRECTIONS, REVIEWS_NOTE, SITE, WA, asset, telLink, waLink } from "@/lib/site";
 
 
@@ -21,7 +21,6 @@ export default async function HomePage() {
     ...tests.filter((test) => !test.popular),
   ].slice(0, 8);
   const latestReviews = allReviews.slice(0, 3);
-  const openState = getOpenState();
 
   return (
     <>
@@ -38,9 +37,7 @@ export default async function HomePage() {
               معمل تحاليل في الحصري… <span className="block text-brand">وسحب عينات في بيتك</span>
             </h1>
             <p className="mt-3 max-w-[560px] text-[1.05rem] text-muted">
-              معمل أورانج للتحاليل الطبية: تحاليل دم وسكر وهرمونات وفيتامينات ومزارع، مع سحب عينات
-              منزلي بالحجز في 6 أكتوبر والشيخ زايد. احجز موعدك من الموقع في دقيقة، اعرف تعليمات
-              التحليل قبل الزيارة، ونتايجك بتتراجع بواسطة أخصائي المعمل قبل ما تتبعت.
+              احجز تحاليلك في المعمل أو من بيتك في 6 أكتوبر والشيخ زايد. هتستلم نتايجك إلكترونيًا بعد مراجعة أخصائي المعمل.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
@@ -367,11 +364,7 @@ export default async function HomePage() {
                   {SITE.branch.landmarks} – {SITE.branch.entrance} – {SITE.branch.floor}.
                 </p>
                 <p className="flex items-center gap-2 font-bold text-brand-dark">
-                  <span
-                    className={`size-2 rounded-full ${openState.isOpen ? "bg-wa" : "bg-brand"}`}
-                    aria-hidden="true"
-                  />
-                  {openState.short}
+                  <LiveHours />
                 </p>
               </div>
 

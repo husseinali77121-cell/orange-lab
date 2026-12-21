@@ -1,3 +1,4 @@
+import { sharing } from "@/lib/sharing";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -6,11 +7,12 @@ import { getReviews, profileRatingSummary } from "@/lib/data";
 import { REVIEWS_NOTE, SITE } from "@/lib/site";
 
 
+const pageTitle = "تقييمات العملاء وآراء المرضى";
+const pageDescription = "اقرأ تقييمات عملاء معمل أورانج – فرع لاسيتيه مول، الحصري، 6 أكتوبر، وشاركنا تقييمك لتجربتك في المعمل أو السحب المنزلي.";
 export const metadata: Metadata = {
-  title: "تقييمات العملاء وآراء المرضى",
-  description:
-    "اقرأ تقييمات عملاء معمل أورانج – فرع لاسيتيه مول، الحصري، 6 أكتوبر، وشاركنا تقييمك لتجربتك في المعمل أو السحب المنزلي.",
-  alternates: { canonical: "/reviews" },
+  title: pageTitle,
+  description: pageDescription,
+  ...sharing("/reviews", pageTitle, pageDescription),
 };
 
 export default async function ReviewsPage() {

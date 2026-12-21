@@ -1,3 +1,4 @@
+import { sharing } from "@/lib/sharing";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -6,11 +7,12 @@ import { getFaqs } from "@/lib/data";
 import { SITE, WA, telLink, waLink } from "@/lib/site";
 
 
+const pageTitle = "أسئلة شائعة – مواعيد، أسعار، سحب منزلي";
+const pageDescription = "أكتر الأسئلة اللي بتوصل معمل أورانج: مواعيد العمل، مكان الفرع، حجز السحب المنزلي، مناطق التغطية، الأسعار، والصيام قبل التحليل.";
 export const metadata: Metadata = {
-  title: "أسئلة شائعة – مواعيد، أسعار، سحب منزلي",
-  description:
-    "أكتر الأسئلة اللي بتوصل معمل أورانج: مواعيد العمل، مكان الفرع، حجز السحب المنزلي، مناطق التغطية، الأسعار، والصيام قبل التحليل.",
-  alternates: { canonical: "/faq" },
+  title: pageTitle,
+  description: pageDescription,
+  ...sharing("/faq", pageTitle, pageDescription),
 };
 
 export default async function FaqPage() {
