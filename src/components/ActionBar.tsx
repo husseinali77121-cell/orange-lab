@@ -1,7 +1,5 @@
-import Link from "next/link";
-
 import { PhoneIcon, WhatsAppIcon } from "@/components/Icons";
-import { WA, telLink, waLink } from "@/lib/site";
+import { BOOKING_URL, WA, telLink, waLink } from "@/lib/site";
 
 /** Sticky mobile action bar: WhatsApp / Book / Call. */
 export function ActionBar() {
@@ -17,9 +15,9 @@ export function ActionBar() {
           <WhatsAppIcon className="size-5" />
           واتساب
         </a>
-        <Link href="/booking" className="btn btn-primary min-h-11 px-2 text-[13.5px]">
+        <a href={BOOKING_URL} className="btn btn-primary min-h-11 px-2 text-[13.5px]">
           احجز موعد
-        </Link>
+        </a>
         <a href={telLink()} className="btn btn-light min-h-11 px-2 text-[13.5px]">
           <PhoneIcon className="size-4" />
           اتصال
