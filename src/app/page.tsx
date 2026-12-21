@@ -121,7 +121,9 @@ export default async function HomePage() {
                 <Stars rating={summary.average} />
               </div>
               <p className="mt-0.5 text-[11.5px] font-semibold text-muted">
-                {summary.count} تقييم عملاء · منهم {summary.googleCount} على Google
+                {summary.googleCount === summary.count
+                  ? `${summary.count} تقييم على Google`
+                  : `${summary.count} تقييم عملاء · منهم ${summary.googleCount} على Google`}
               </p>
             </div>
           </div>
