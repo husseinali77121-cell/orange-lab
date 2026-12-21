@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { ChevronIcon } from "@/components/Icons";
 import { FASTING_META, normalizeArabic } from "@/lib/booking";
 import type { TestItem } from "@/lib/content";
-import { WA, waLink } from "@/lib/site";
+import { BOOKING_URL, WA, waLink } from "@/lib/site";
 
 type FastingFilter = "all" | "none" | "prep";
 
@@ -182,9 +181,9 @@ export function TestsExplorer({
                 </details>
 
                 <div className="mt-auto flex flex-wrap gap-2">
-                  <Link href={`/booking?type=lab&tests=${test.slug}`} className="btn btn-primary btn-sm">
+                  <a href={`${BOOKING_URL}?type=lab&tests=${test.slug}`} className="btn btn-primary btn-sm">
                     احجز التحليل
-                  </Link>
+                  </a>
                   <a
                     href={waLink(`${WA.price}${test.nameAr}`)}
                     target="_blank"
