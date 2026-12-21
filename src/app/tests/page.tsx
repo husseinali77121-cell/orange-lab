@@ -5,7 +5,7 @@ import Link from "next/link";
 import { WhatsAppIcon } from "@/components/Icons";
 import { TestsExplorerWithParams } from "@/components/TestsExplorerWithParams";
 import { getTests } from "@/lib/data";
-import { WA, waLink } from "@/lib/site";
+import { BOOKING_URL, WA, waLink } from "@/lib/site";
 
 
 const pageTitle = "دليل التحاليل الطبية في 6 أكتوبر";
@@ -37,9 +37,9 @@ export default async function TestsPage() {
             والمواعيد اسألنا على واتساب أو احجز من الموقع.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
-            <Link href="/booking" className="btn btn-primary btn-sm">
+            <a href={BOOKING_URL} className="btn btn-primary btn-sm">
               احجز موعد
-            </Link>
+            </a>
             <Link href="/preparation" className="btn btn-light btn-sm">
               جدول التعليمات قبل التحليل
             </Link>
