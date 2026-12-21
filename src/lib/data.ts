@@ -53,6 +53,24 @@ export type RatingSummary = {
   distribution: { stars: number; count: number }[];
 };
 
+/**
+ * The La Cité profile's own rating on Google Maps, read signed out on
+ * 2026-12-21. The reviews quoted on the site are a small sample of it, so the
+ * headline rating comes from here and not from their average.
+ */
+export const GOOGLE_PROFILE_RATING = { average: 4.9, count: 459 } as const;
+
+/** The profile rating, shaped for `ReviewSummary`. */
+export function profileRatingSummary(): RatingSummary {
+  return {
+    average: GOOGLE_PROFILE_RATING.average,
+    count: GOOGLE_PROFILE_RATING.count,
+    googleCount: GOOGLE_PROFILE_RATING.count,
+    distribution: [],
+  };
+}
+
+/** Average of a set of quoted reviews - a sample, not the profile rating. */
 export function summarizeRatings(items: ReviewItem[]): RatingSummary {
   const count = items.length;
   const average = count ? items.reduce((sum, item) => sum + item.rating, 0) / count : 0;
