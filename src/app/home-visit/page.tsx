@@ -9,7 +9,7 @@ import {
   HOME_VISIT_STEPS,
   HOME_VISIT_TIPS,
 } from "@/lib/content";
-import { SITE, WA, telLink, waLink } from "@/lib/site";
+import { BOOKING_URL, SITE, WA, telLink, waLink } from "@/lib/site";
 
 
 const pageTitle = "سحب عينات منزلي في 6 أكتوبر والمتميز وغرب سوميد";
@@ -45,9 +45,9 @@ export default function HomeVisitPage() {
             التحاليل بأمان. أدوات معقمة مرة واحدة الاستخدام ونقل العينة بالطريقة الصحيحة للمعمل.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
-            <Link href="/booking?type=home" className="btn btn-primary">
+            <a href={`${BOOKING_URL}?type=home`} className="btn btn-primary">
               🏠 احجز السحب المنزلي
-            </Link>
+            </a>
             <a
               href={waLink(WA.homeVisit)}
               target="_blank"
@@ -147,9 +147,9 @@ export default function HomeVisitPage() {
               </a>
               <p className="text-[13px] text-muted">
                 أو احجز من الموقع مباشرة:{" "}
-                <Link href="/booking?type=home" className="font-bold text-brand-dark underline">
+                <a href={`${BOOKING_URL}?type=home`} className="font-bold text-brand-dark underline">
                   نموذج الحجز المنزلي
-                </Link>
+                </a>
               </p>
             </div>
           </div>
@@ -190,9 +190,9 @@ export default function HomeVisitPage() {
             ابعت لنا وهنقولك المواعيد المتاحة – الخدمة متاحة بالحجز المسبق حتى في أيام إجازة الفرع.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-            <Link href="/booking?type=home" className="btn bg-white text-brand-dark hover:bg-brand-soft">
+            <a href={`${BOOKING_URL}?type=home`} className="btn bg-white text-brand-dark hover:bg-brand-soft">
               احجز من الموقع
-            </Link>
+            </a>
             <a
               href={waLink(WA.homeVisit)}
               target="_blank"
