@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 import { Logo, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { LiveHours } from "@/components/LiveHours";
-import { NAV_LINKS, SITE, WA, telLink, waLink } from "@/lib/site";
+import { BOOKING_URL, NAV_LINKS, SITE, WA, telLink, waLink } from "@/lib/site";
 
 const LINKS = NAV_LINKS.filter((link) => link.href !== "/");
 
@@ -62,9 +62,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="ms-auto hidden items-center gap-2 lg:ms-2 lg:flex">
-          <Link href="/booking" className="btn btn-primary btn-sm whitespace-nowrap">
+          <a href={BOOKING_URL} className="btn btn-primary btn-sm whitespace-nowrap">
             احجز موعد
-          </Link>
+          </a>
           <a
             href={waLink(WA.general)}
             target="_blank"
@@ -121,9 +121,9 @@ export function SiteHeader() {
             </Link>
           ))}
           <div className="mt-2 grid grid-cols-2 gap-2">
-            <Link href="/booking" className="btn btn-primary btn-sm">
+            <a href={BOOKING_URL} className="btn btn-primary btn-sm">
               احجز موعد
-            </Link>
+            </a>
             <a
               href={waLink(WA.general)}
               target="_blank"
