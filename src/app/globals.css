@@ -1,0 +1,148 @@
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/fonts/cairo-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/fonts/cairo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, Tahoma, sans-serif;
+
+  /* Orange Lab brand palette (kept from the original identity) */
+  --color-brand: #f26b1d;
+  --color-brand-dark: #c9500c;
+  --color-brand-deep: #a8420a;
+  --color-brand-soft: #fff1e8;
+  --color-cream: #fffaf6;
+  --color-ink: #1f2328;
+  --color-muted: #5e6670;
+  --color-line: #efe3da;
+  --color-wa: #0e7a3e;
+  --color-wa-dark: #0b5f30;
+  --color-leaf: #2e9e4f;
+
+  --radius-card: 18px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    line-height: 1.8;
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.4;
+    font-weight: 800;
+  }
+  ::selection {
+    background: #ffd9c0;
+  }
+  summary {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1080px] px-[18px];
+  }
+  .card {
+    @apply rounded-card border border-line bg-white p-5 shadow-[0_18px_40px_-32px_rgba(31,35,40,0.45)];
+  }
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] border-2 border-transparent px-5 py-2.5 text-base font-bold transition duration-150 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-wa {
+    @apply bg-wa text-white shadow-[0_8px_20px_-10px_#0e7a3e] hover:bg-wa-dark;
+  }
+  .btn-primary {
+    @apply bg-brand-dark text-white hover:bg-brand-deep;
+  }
+  .btn-light {
+    @apply border-line bg-white text-ink hover:border-brand hover:text-brand-dark;
+  }
+  .btn-outline {
+    @apply border-brand bg-transparent text-brand-dark hover:bg-brand-soft;
+  }
+  .btn-sm {
+    @apply min-h-10 rounded-xl px-4 py-2 text-sm;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/15;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-bold text-ink;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1 text-[13px] font-semibold text-ink;
+  }
+  .eyebrow {
+    @apply text-sm font-bold tracking-wide text-brand-dark;
+  }
+  .sec-title {
+    @apply text-[clamp(1.5rem,3.6vw,2rem)] font-extrabold;
+  }
+  .lead {
+    @apply mt-2 max-w-[620px] text-[1.02rem] text-muted;
+  }
+  .band {
+    background:
+      radial-gradient(90% 80% at 100% 0%, #ffe6d5 0%, transparent 55%),
+      radial-gradient(70% 70% at 0% 100%, #fff3e8 0%, transparent 60%);
+  }
+  .hero-bg {
+    background:
+      radial-gradient(120% 90% at 0% 0%, #ffe2cc 0%, transparent 55%),
+      radial-gradient(90% 80% at 100% 100%, #fff0e3 0%, transparent 60%);
+  }
+}
+
+/* keep the floating hero chips gently alive without annoying motion */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .floaty {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* lazy-mapped iframe keeps rounded corners */
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
