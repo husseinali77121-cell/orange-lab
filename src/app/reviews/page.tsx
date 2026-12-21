@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ReviewCard, ReviewSummary } from "@/components/ReviewBits";
-import { getReviews, summarizeRatings } from "@/lib/data";
+import { getReviews, profileRatingSummary } from "@/lib/data";
 import { REVIEWS_NOTE, SITE } from "@/lib/site";
 
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default async function ReviewsPage() {
   const reviews = await getReviews(200);
-  const summary = summarizeRatings(reviews);
+  const summary = profileRatingSummary();
   const siteReviews = reviews.filter((review) => review.source === "site");
 
   return (
