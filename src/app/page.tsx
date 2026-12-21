@@ -8,14 +8,14 @@ import { QuickSearch } from "@/components/QuickSearch";
 import { ReviewCard, ReviewSummary, Stars } from "@/components/ReviewBits";
 import { FASTING_META } from "@/lib/booking";
 import { HOME_VISIT_STEPS, WHY_US } from "@/lib/content";
-import { getReviews, getTests, getFaqs, summarizeRatings } from "@/lib/data";
+import { getReviews, getTests, getFaqs, profileRatingSummary } from "@/lib/data";
 import { getOpenState } from "@/lib/hours";
 import { DIRECTIONS, REVIEWS_NOTE, SITE, WA, telLink, waLink } from "@/lib/site";
 
 
 export default async function HomePage() {
   const [tests, allReviews, faqList] = await Promise.all([getTests(), getReviews(200), getFaqs()]);
-  const summary = summarizeRatings(allReviews);
+  const summary = profileRatingSummary();
   const popularTests = [
     ...tests.filter((test) => test.popular),
     ...tests.filter((test) => !test.popular),
