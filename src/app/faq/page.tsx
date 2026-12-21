@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { ChevronIcon, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { getFaqs } from "@/lib/data";
-import { SITE, WA, telLink, waLink } from "@/lib/site";
+import { BOOKING_URL, SITE, WA, telLink, waLink } from "@/lib/site";
 
 
 const pageTitle = "أسئلة شائعة – مواعيد، أسعار، سحب منزلي";
@@ -77,9 +77,9 @@ export default async function FaqPage() {
             <PhoneIcon className="size-4" />
             اتصل بالمعمل
           </a>
-          <Link href="/booking" className="btn btn-primary btn-sm w-full">
+          <a href={BOOKING_URL} className="btn btn-primary btn-sm w-full">
             احجز موعد
-          </Link>
+          </a>
           <p className="text-[12px] leading-relaxed text-muted">
             المعلومات المنشورة للتوعية فقط ولا تغني عن استشارة الطبيب.
           </p>
