@@ -35,12 +35,17 @@ export function ReviewSummary({
         <span className="block">
           <Stars rating={summary.average} className="size-4" />
           <span className="mt-0.5 block text-[13px] font-semibold text-muted">
-            {summary.count} تقييم {summary.googleCount > 0 ? `(${summary.googleCount} على Google)` : ""}
+            {summary.count} تقييم
+            {summary.googleCount > 0
+              ? summary.googleCount === summary.count
+                ? " على Google"
+                : ` (${summary.googleCount} على Google)`
+              : ""}
           </span>
         </span>
       </div>
 
-      {!compact && (
+      {!compact && summary.distribution.length > 0 && (
         <ul className="space-y-1.5">
           {summary.distribution.map((item) => (
             <li key={item.stars} className="flex items-center gap-2 text-[13px] font-semibold text-muted">
