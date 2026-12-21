@@ -36,6 +36,18 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://husseinali77121-cell.github.io/orange-lab",
 } as const;
 
+/**
+ * GitHub Pages serves this project site under /orange-lab, so every path that
+ * next/link and next/image do not generate has to carry the subpath itself:
+ * files in public/, the video and its poster, and the CSS font URLs.
+ */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "/orange-lab";
+
+/** Prefix a path under public/ with the deployment subpath. */
+export function asset(path: string) {
+  return `${BASE_PATH}${path}`;
+}
+
 export const FULL_ADDRESS =
   "معمل أورانج للتحاليل الطبية – الحصري – المحور المركزي – لاسيتيه مول – بجوار خير زمان وصيدلية العزبي – أعلى تاكي والراضي للمكسرات – مدخل العمارة خلف الراضي (في الممر أول يمين) – الدور الأول";
 

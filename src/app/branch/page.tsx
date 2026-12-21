@@ -5,7 +5,7 @@ import Link from "next/link";
 import { HoursTable } from "@/components/HoursTable";
 import { PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { MapCard } from "@/components/MapCard";
-import { DIRECTIONS, GALLERY, SHORT_ADDRESS, SITE, WA, telLink, waLink } from "@/lib/site";
+import { DIRECTIONS, GALLERY, SHORT_ADDRESS, SITE, WA, asset, telLink, waLink } from "@/lib/site";
 
 
 export const metadata: Metadata = {
@@ -119,7 +119,7 @@ export default function BranchPage() {
               >
                 <div className="relative aspect-[4/3]">
                   <Image
-                    src={shot.src}
+                    src={asset(shot.src)}
                     alt={shot.alt}
                     fill
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 340px"
@@ -135,12 +135,12 @@ export default function BranchPage() {
                 controls
                 playsInline
                 preload="none"
-                poster="/img/lab-tour-poster.webp"
+                poster={asset("/img/lab-tour-poster.webp")}
                 className="aspect-video w-full bg-black object-cover"
               >
-                <source src="/img/lab-tour.mp4" type="video/mp4" />
+                <source src={asset("/img/lab-tour.mp4")} type="video/mp4" />
                 متصفحك مش بيدعم تشغيل الفيديو –{" "}
-                <a href="/img/lab-tour.mp4">حمّل جولة المعمل</a>.
+                <a href={asset("/img/lab-tour.mp4")}>حمّل جولة المعمل</a>.
               </video>
               <figcaption className="px-4 py-2.5 text-[13.5px] font-bold">
                 جولة سريعة جوه معمل أورانج – لاسيتيه مول

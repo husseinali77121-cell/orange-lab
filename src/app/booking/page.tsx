@@ -1,41 +1,41 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
 
-import { BookingForm } from "@/components/BookingForm";
-import type { ServiceType } from "@/lib/booking";
+import { BookingFormWithParams } from "@/components/BookingFormWithParams";
 import { TEST_SEED, type TestItem } from "@/lib/content";
-import { cairoDateInputValue } from "@/lib/format";
 
-/* The site is exported as static files, so the page cannot read search params on
-   the server; the form's prefill is read in the browser instead. */
+export const metadata: Metadata = {
+  title: "احجز موعدك في المعمل أو سحب منزلي",
+  description:
+    "احجز موعد تحاليل في معمل أورانج – لاسيتيه مول، الحصري، 6 أكتوبر، أو اطلب سحب عينات منزلي في أكتوبر والشيخ زايد والحصري والمتميز وغرب سوميد. اختار نوع الخدمة والتحاليل والموعد، وهنأكد لك على واتساب.",
+  alternates: { canonical: "/booking" },
+};
+
+/* The site is exported as static files, so the tests are the build-time list;
+   the URL prefill is read in the browser by BookingFormWithParams. */
 const TESTS: TestItem[] = TEST_SEED.map((test, index) => ({ ...test, id: index + 1 })).sort(
   (a, b) => a.sortOrder - b.sortOrder || a.id - b.id,
 );
 
+const PERKS = [
+  {
+    icon: "🕘",
+    title: "مواعيد الفرع",
+    text: "السبت – الأربعاء: 9 ص – 10 م · الخميس والجمعة مغلق.",
+  },
+  {
+    icon: "🏠",
+    title: "السحب المنزلي",
+    text: "6 أكتوبر والمتميز وغرب سوميد والحصري والشيخ زايد.",
+  },
+  {
+    icon: "📞",
+    title: "أو كلمنا",
+    text: "010 3284 7185 – واتساب واتصال في نفس الرقم.",
+  },
+];
+
 export default function BookingPage() {
-  return (
-    <Suspense fallback={null}>
-      <BookingPageInner />
-    </Suspense>
-  );
-}
-
-function BookingPageInner() {
-  const params = useSearchParams();
-  const typeParam = params.get("type");
-  const testsParam = params.get("tests");
-
-  const initialType: ServiceType = typeParam === "home" ? "home" : "lab";
-  const initialSlugs = (testsParam ?? "")
-    .split(",")
-    .map((slug) => slug.trim())
-    .filter(Boolean);
-
-  const tests = TESTS;
-
   return (
     <>
       <section className="band border-b border-line py-10">
@@ -57,20 +57,10 @@ function BookingPageInner() {
       </section>
 
       <section className="wrap py-10">
-        <BookingForm
-          tests={tests}
-          initialType={initialType}
-          initialSlugs={initialSlugs}
-          minDate={cairoDateInputValue(0)}
-          maxDate={cairoDateInputValue(60)}
-        />
+        <BookingFormWithParams tests={TESTS} />
 
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {[
-            { icon: "🕘", title: "مواعيد الفرع", text: "السبت – الأربعاء: 9 ص – 10 م · الخميس والجمعة مغلق." },
-            { icon: "🏠", title: "السحب المنزلي", text: "6 أكتوبر والمتميز وغرب سوميد والحصري والشيخ زايد." },
-            { icon: "📞", title: "أو كلمنا", text: "010 3284 7185 – واتساب واتصال في نفس الرقم." },
-          ].map((item) => (
+          {PERKS.map((item) => (
             <div key={item.title} className="card">
               <span className="text-2xl" aria-hidden="true">
                 {item.icon}

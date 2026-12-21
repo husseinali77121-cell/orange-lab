@@ -10,7 +10,7 @@ import { FASTING_META } from "@/lib/booking";
 import { HOME_VISIT_STEPS, WHY_US } from "@/lib/content";
 import { getReviews, getTests, getFaqs, profileRatingSummary } from "@/lib/data";
 import { getOpenState } from "@/lib/hours";
-import { DIRECTIONS, REVIEWS_NOTE, SITE, WA, telLink, waLink } from "@/lib/site";
+import { DIRECTIONS, REVIEWS_NOTE, SITE, WA, asset, telLink, waLink } from "@/lib/site";
 
 
 export default async function HomePage() {
@@ -89,7 +89,7 @@ export default async function HomePage() {
             />
             <figure className="relative overflow-hidden rounded-[28px] border border-white bg-white p-2 shadow-[0_34px_70px_-45px_rgba(201,80,12,0.85)]">
               <Image
-                src="/img/reception.webp"
+                src={asset("/img/reception.webp")}
                 alt="استقبال معمل أورانج للتحاليل الطبية – فرع لاسيتيه مول"
                 width={1000}
                 height={806}
@@ -247,7 +247,7 @@ export default async function HomePage() {
         <div className="wrap grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <figure className="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-[28px] border border-white bg-white p-2 shadow-[0_30px_60px_-45px_rgba(201,80,12,0.8)]">
             <Image
-              src="/img/dr-hussein-ali.webp"
+              src={asset("/img/dr-hussein-ali.webp")}
               alt="د. حسين علي – أخصائي التحاليل الطبية في معمل أورانج، فرع لاسيتيه مول"
               width={900}
               height={744}
@@ -415,10 +415,10 @@ export default async function HomePage() {
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            { src: "/img/street-sign.webp", caption: "اليافطة من الشارع" },
-            { src: "/img/entrance-door.webp", caption: "باب المعمل" },
-            { src: "/img/reception.webp", caption: "الاستقبال" },
-            { src: "/img/waiting-area.webp", caption: "منطقة الانتظار" },
+            { src: asset("/img/street-sign.webp"), caption: "اليافطة من الشارع" },
+            { src: asset("/img/entrance-door.webp"), caption: "باب المعمل" },
+            { src: asset("/img/reception.webp"), caption: "الاستقبال" },
+            { src: asset("/img/waiting-area.webp"), caption: "منطقة الانتظار" },
           ].map((shot) => (
             <Link
               key={shot.src}

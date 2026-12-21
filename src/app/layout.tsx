@@ -5,7 +5,7 @@ import { ActionBar } from "@/components/ActionBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getOpenState } from "@/lib/hours";
-import { SITE } from "@/lib/site";
+import { SITE, asset } from "@/lib/site";
 import "./globals.css";
 
 
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
   applicationName: "Orange Lab",
   alternates: { canonical: "/" },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.svg",
-    apple: "/og.png",
+    icon: [{ url: asset("/favicon.svg"), type: "image/svg+xml" }],
+    shortcut: asset("/favicon.svg"),
+    apple: asset("/og.png"),
   },
   openGraph: {
     type: "website",
@@ -45,13 +45,13 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "/",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "معمل أورانج للتحاليل الطبية – لاسيتيه مول" }],
+    images: [{ url: asset("/og.png"), width: 1200, height: 630, alt: "معمل أورانج للتحاليل الطبية – لاسيتيه مول" }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og.png"],
+    images: [asset("/og.png")],
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: true, address: true },
