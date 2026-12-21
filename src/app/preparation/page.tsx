@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { WhatsAppIcon } from "@/components/Icons";
 import { getPrepGuides } from "@/lib/data";
-import { GENERAL_PREP_RULES, WA, waLink } from "@/lib/site";
+import { BOOKING_URL, GENERAL_PREP_RULES, WA, waLink } from "@/lib/site";
 
 
 const pageTitle = "تعليمات قبل التحليل: هل يحتاج صيام؟";
@@ -95,9 +95,9 @@ export default async function PreparationPage() {
           </div>
 
           <div className="mt-6 flex flex-wrap gap-2.5">
-            <Link href="/booking" className="btn btn-primary btn-sm">
+            <a href={BOOKING_URL} className="btn btn-primary btn-sm">
               احجز موعد بعد ما تعرف التحضير
-            </Link>
+            </a>
             <Link href="/tests" className="btn btn-light btn-sm">
               دليل التحاليل ←
             </Link>
