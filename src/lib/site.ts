@@ -48,6 +48,14 @@ export function asset(path: string) {
   return `${BASE_PATH}${path}`;
 }
 
+/**
+ * The booking page as a plain URL, subpath included. Next's <Link> only
+ * changes the address once the RSC payload arrives, so on a slow phone a tap
+ * can look dead; a real anchor lets the browser start the navigation and show
+ * its own loading state straight away.
+ */
+export const BOOKING_URL = asset("/booking/");
+
 export const FULL_ADDRESS =
   "معمل أورانج للتحاليل الطبية – الحصري – المحور المركزي – لاسيتيه مول – بجوار خير زمان وصيدلية العزبي – أعلى تاكي والراضي للمكسرات – مدخل العمارة خلف الراضي (في الممر أول يمين) – الدور الأول";
 

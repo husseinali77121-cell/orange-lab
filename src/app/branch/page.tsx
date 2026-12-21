@@ -6,7 +6,7 @@ import Link from "next/link";
 import { HoursTable } from "@/components/HoursTable";
 import { PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { MapCard } from "@/components/MapCard";
-import { DIRECTIONS, GALLERY, SHORT_ADDRESS, SITE, WA, asset, telLink, waLink } from "@/lib/site";
+import { BOOKING_URL, DIRECTIONS, GALLERY, SHORT_ADDRESS, SITE, WA, asset, telLink, waLink } from "@/lib/site";
 
 
 const pageTitle = "معمل تحاليل الحصري – فرع لاسيتيه مول";
@@ -48,9 +48,9 @@ export default function BranchPage() {
               </a>
             </p>
             <div className="flex flex-wrap gap-2.5 pt-2">
-              <Link href="/booking" className="btn btn-primary btn-sm">
+              <a href={BOOKING_URL} className="btn btn-primary btn-sm">
                 احجز موعد
-              </Link>
+              </a>
               <a
                 href={waLink(WA.general)}
                 target="_blank"

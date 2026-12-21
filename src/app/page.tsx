@@ -10,7 +10,7 @@ import { FASTING_META } from "@/lib/booking";
 import { HOME_VISIT_STEPS, WHY_US } from "@/lib/content";
 import { getReviews, getTests, getFaqs, profileRatingSummary } from "@/lib/data";
 import { LiveHours } from "@/components/LiveHours";
-import { DIRECTIONS, REVIEWS_NOTE, SITE, WA, asset, telLink, waLink } from "@/lib/site";
+import { BOOKING_URL, DIRECTIONS, REVIEWS_NOTE, SITE, WA, asset, telLink, waLink } from "@/lib/site";
 
 
 export default async function HomePage() {
@@ -41,12 +41,12 @@ export default async function HomePage() {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
-              <Link href="/booking?type=home" className="btn btn-primary">
+              <a href={`${BOOKING_URL}?type=home`} className="btn btn-primary">
                 🏠 احجز سحب منزلي
-              </Link>
-              <Link href="/booking" className="btn btn-light">
+              </a>
+              <a href={BOOKING_URL} className="btn btn-light">
                 احجز موعد في المعمل
-              </Link>
+              </a>
               <a
                 href={waLink(WA.general)}
                 target="_blank"
@@ -212,9 +212,9 @@ export default async function HomePage() {
           </ol>
 
           <div className="mt-6 flex flex-wrap gap-2.5">
-            <Link href="/booking?type=home" className="btn btn-primary">
+            <a href={`${BOOKING_URL}?type=home`} className="btn btn-primary">
               🏠 احجز سحب منزلي
-            </Link>
+            </a>
             <Link href="/home-visit" className="btn btn-outline">
               تفاصيل الخدمة
             </Link>
@@ -467,9 +467,9 @@ export default async function HomePage() {
             بالتعليمات والمواعيد. وما تشيلش هم… راحتك أهم.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-            <Link href="/booking" className="btn bg-white text-brand-dark hover:bg-brand-soft">
+            <a href={BOOKING_URL} className="btn bg-white text-brand-dark hover:bg-brand-soft">
               احجز موعد
-            </Link>
+            </a>
             <a
               href={waLink(WA.general)}
               target="_blank"

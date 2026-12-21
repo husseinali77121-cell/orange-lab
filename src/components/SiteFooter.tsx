@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Logo, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
-import { DISCLAIMER, NAV_LINKS, SITE, WA, telLink, waLink } from "@/lib/site";
+import { BOOKING_URL, DISCLAIMER, NAV_LINKS, SITE, WA, telLink, waLink } from "@/lib/site";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -41,9 +41,9 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <Link href="/booking" className="hover:text-brand-dark">
+              <a href={BOOKING_URL} className="hover:text-brand-dark">
                 احجز موعد
-              </Link>
+              </a>
             </li>
             <li>
             </li>
