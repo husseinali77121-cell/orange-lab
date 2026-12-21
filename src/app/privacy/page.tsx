@@ -1,12 +1,15 @@
+import { sharing } from "@/lib/sharing";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { SITE, telLink, waLink } from "@/lib/site";
 
+const pageTitle = "سياسة الخصوصية";
+const pageDescription = "سياسة الخصوصية في موقع معمل أورانج للتحاليل الطبية – لاسيتيه مول، الحصري، 6 أكتوبر.";
 export const metadata: Metadata = {
-  title: "سياسة الخصوصية",
-  description: "سياسة الخصوصية في موقع معمل أورانج للتحاليل الطبية – لاسيتيه مول، الحصري، 6 أكتوبر.",
-  alternates: { canonical: "/privacy" },
+  title: pageTitle,
+  description: pageDescription,
+  ...sharing("/privacy", pageTitle, pageDescription),
 };
 
 const SECTIONS = [

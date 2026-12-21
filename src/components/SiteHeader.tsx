@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { Logo, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
-import type { OpenState } from "@/lib/hours";
+import { LiveHours } from "@/components/LiveHours";
 import { NAV_LINKS, SITE, WA, telLink, waLink } from "@/lib/site";
 
 const LINKS = NAV_LINKS.filter((link) => link.href !== "/");
 
-export function SiteHeader({ openState }: { openState: OpenState }) {
+export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -26,11 +26,7 @@ export function SiteHeader({ openState }: { openState: OpenState }) {
       <div className="hidden border-b border-line/60 bg-brand-soft/50 sm:block">
         <div className="wrap flex h-9 items-center justify-between gap-3 text-[12.5px] font-semibold text-ink/80">
           <span className="flex items-center gap-2">
-            <span
-              className={`size-2 rounded-full ${openState.isOpen ? "bg-wa" : "bg-brand"}`}
-              aria-hidden="true"
-            />
-            {openState.short} · السبت–الأربعاء 9 ص–10 م
+            <LiveHours /> · السبت–الأربعاء 9 ص–10 م
           </span>
           <span className="hidden md:inline">📍 لاسيتيه مول – الحصري – 6 أكتوبر</span>
           <a href={telLink()} className="inline-flex items-center gap-1.5 hover:text-brand-dark" dir="ltr">

@@ -1,14 +1,16 @@
+import { sharing } from "@/lib/sharing";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BookingFormWithParams } from "@/components/BookingFormWithParams";
 import { TEST_SEED, type TestItem } from "@/lib/content";
 
+const pageTitle = "احجز موعدك في المعمل أو سحب منزلي";
+const pageDescription = "احجز موعد تحاليل في معمل أورانج – لاسيتيه مول، الحصري، 6 أكتوبر، أو اطلب سحب عينات منزلي في أكتوبر والشيخ زايد والحصري والمتميز وغرب سوميد. اختار نوع الخدمة والتحاليل والموعد، وهنأكد لك على واتساب.";
 export const metadata: Metadata = {
-  title: "احجز موعدك في المعمل أو سحب منزلي",
-  description:
-    "احجز موعد تحاليل في معمل أورانج – لاسيتيه مول، الحصري، 6 أكتوبر، أو اطلب سحب عينات منزلي في أكتوبر والشيخ زايد والحصري والمتميز وغرب سوميد. اختار نوع الخدمة والتحاليل والموعد، وهنأكد لك على واتساب.",
-  alternates: { canonical: "/booking" },
+  title: pageTitle,
+  description: pageDescription,
+  ...sharing("/booking", pageTitle, pageDescription),
 };
 
 /* The site is exported as static files, so the tests are the build-time list;

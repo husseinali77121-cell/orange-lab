@@ -1,3 +1,4 @@
+import { sharing } from "@/lib/sharing";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,11 +9,12 @@ import { MapCard } from "@/components/MapCard";
 import { DIRECTIONS, GALLERY, SHORT_ADDRESS, SITE, WA, asset, telLink, waLink } from "@/lib/site";
 
 
+const pageTitle = "معمل تحاليل الحصري – فرع لاسيتيه مول";
+const pageDescription = "فرع معمل أورانج في لاسيتيه مول، المحور المركزي، الحصري، 6 أكتوبر – بجوار خير زمان وصيدلية العزبي، أعلى تاكي والراضي للمكسرات، الدور الأول. مواعيد العمل: السبت–الأربعاء 9 ص–10 م.";
 export const metadata: Metadata = {
-  title: "معمل تحاليل الحصري – فرع لاسيتيه مول",
-  description:
-    "فرع معمل أورانج في لاسيتيه مول، المحور المركزي، الحصري، 6 أكتوبر – بجوار خير زمان وصيدلية العزبي، أعلى تاكي والراضي للمكسرات، الدور الأول. مواعيد العمل: السبت–الأربعاء 9 ص–10 م.",
-  alternates: { canonical: "/branch" },
+  title: pageTitle,
+  description: pageDescription,
+  ...sharing("/branch", pageTitle, pageDescription),
 };
 
 export default function BranchPage() {

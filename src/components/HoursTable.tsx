@@ -1,9 +1,12 @@
-import { getOpenState, WEEK_SCHEDULE } from "@/lib/hours";
+"use client";
 
-/** Server-rendered opening-hours table with today highlighted (Cairo time). */
+import { useLiveHours } from "./LiveHours";
+import { WEEK_SCHEDULE } from "@/lib/hours";
+
+/** Weekly opening-hours table with today highlighted (Cairo time). */
 export function HoursTable({ className = "" }: { className?: string }) {
-  const openState = getOpenState();
 
+  const openState = useLiveHours();
   return (
     <div className={className}>
       <div className="overflow-hidden rounded-card border border-line bg-white">
@@ -11,7 +14,7 @@ export function HoursTable({ className = "" }: { className?: string }) {
           <caption className="sr-only">مواعيد العمل الأسبوعية لمعمل أورانج</caption>
           <tbody>
             {WEEK_SCHEDULE.map((row) => {
-              const today = row.day === openState.today;
+              const today = row.day === openState?.today;
               return (
                 <tr
                   key={row.day}

@@ -1,3 +1,4 @@
+import { sharing } from "@/lib/sharing";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -11,11 +12,12 @@ import {
 import { SITE, WA, telLink, waLink } from "@/lib/site";
 
 
+const pageTitle = "سحب عينات منزلي في 6 أكتوبر والمتميز وغرب سوميد";
+const pageDescription = "خدمة سحب عينات منزلي من معمل أورانج في 6 أكتوبر والمتميز وغرب سوميد والحصري والشيخ زايد. أدوات معقمة مرة واحدة الاستخدام، وحجز سهل من الموقع أو على واتساب.";
 export const metadata: Metadata = {
-  title: "سحب عينات منزلي في 6 أكتوبر والمتميز وغرب سوميد",
-  description:
-    "خدمة سحب عينات منزلي من معمل أورانج في 6 أكتوبر والمتميز وغرب سوميد والحصري والشيخ زايد. أدوات معقمة مرة واحدة الاستخدام، وحجز سهل من الموقع أو على واتساب.",
-  alternates: { canonical: "/home-visit" },
+  title: pageTitle,
+  description: pageDescription,
+  ...sharing("/home-visit", pageTitle, pageDescription),
 };
 
 const MESSAGE = `السلام عليكم، أرغب في حجز خدمة من معمل أورانج.

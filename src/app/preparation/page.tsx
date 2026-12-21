@@ -1,3 +1,4 @@
+import { sharing } from "@/lib/sharing";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -6,11 +7,12 @@ import { getPrepGuides } from "@/lib/data";
 import { GENERAL_PREP_RULES, WA, waLink } from "@/lib/site";
 
 
+const pageTitle = "تعليمات قبل التحليل: هل يحتاج صيام؟";
+const pageDescription = "جدول التحضير قبل التحاليل: السكر الصائم، صورة الدهون، الأنسولين، الغدة الدرقية، فيتامين د، والكهارل. اعرف محتاج صيام كام ساعة قبل زيارة المعمل أو السحب المنزلي.";
 export const metadata: Metadata = {
-  title: "تعليمات قبل التحليل: هل يحتاج صيام؟",
-  description:
-    "جدول التحضير قبل التحاليل: السكر الصائم، صورة الدهون، الأنسولين، الغدة الدرقية، فيتامين د، والكهارل. اعرف محتاج صيام كام ساعة قبل زيارة المعمل أو السحب المنزلي.",
-  alternates: { canonical: "/preparation" },
+  title: pageTitle,
+  description: pageDescription,
+  ...sharing("/preparation", pageTitle, pageDescription),
 };
 
 export default async function PreparationPage() {
