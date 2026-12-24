@@ -1,16 +1,24 @@
-# Orange Lab – La Cité Mall branch website
+# Orange Lab – موقع فرع لاسيتيه مول
 
-موقع تعريفي بسيط لفرع لاسيتيه مول، مربوط بلوكيشن جوجل ماب.
+الموقع المنشور: https://husseinali77121-cell.github.io/orange-lab/
 
-## النشر على GitHub Pages
-1. أنشئ Repository جديد **Public** باسم مثلاً `orange-lab`.
-2. ارفع ملف `index.html` (و`README.md`) في الـ root.
-3. Settings ← Pages ← Source: **Deploy from a branch** ← Branch: `main` / `/(root)` ← Save.
-4. بعد دقيقة أو اتنين الموقع يشتغل على:
-   `https://<اسم-حسابك>.github.io/orange-lab/`
+مكتوب بـ Next.js في `src/`، وبيتبني ويتنشر لوحده على GitHub Pages مع كل دمج في `main` (`.github/workflows/pages.yml`).
 
-## التعديل
-كل الإعدادات في أول الـ `<script>` داخل `CONFIG`:
-- `phone` و `whatsapp`: الرقم بالصيغة الدولية بدون + (مثال `201001234567`). لو فاضي الزرار بيختفي.
-- `hours`: مواعيد كل يوم، و `null` = مغلق.
-- `mapsLink`: رابط الاتجاهات.
+## أماكن التعديل
+| عايز تغيّر | الملف |
+|---|---|
+| الرقم والعنوان واللينكات | `src/lib/site.ts` |
+| المواعيد | `src/lib/hours.ts` (والنص المكتوب في `src/`) |
+| التحاليل والأسئلة والتحضير | `src/lib/content.ts` |
+| صفحات التحاليل المنفصلة `/tests/cbc/` وغيرها | `src/lib/test-pages.ts` |
+| تقييم جوجل وعدد التقييمات | `GOOGLE_PROFILE_RATING` في `src/lib/data.ts` |
+| الصور والفيديو | `img/` |
+
+أي صفحة جديدة تتضاف في `public/sitemap.xml`. ما تغيّرش لينك صفحة منشورة من غير ما تسيب القديم شغال.
+
+## التجربة
+```
+npm ci
+npm test
+npm run build
+```

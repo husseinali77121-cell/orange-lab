@@ -1,8 +1,4 @@
-/**
- * Static content for the lab. It is used to seed the database once and as a
- * graceful fallback if the database is unreachable, so the site never shows a
- * blank page.
- */
+/** Static content for the lab: tests, questions, preparation and quoted reviews. */
 
 export type FastingRule = "none" | "recommended" | "required" | "doctor";
 
@@ -66,7 +62,7 @@ export const TEST_SEED: TestSeed[] = [
     fastingNote: "لا يحتاج صيام",
     sample: "دم",
     turnaround: "نفس اليوم – اليوم التالي",
-    preparation: "لا يحتاج صيام. لو بتاخد هرمون غدة (زي ليفوثيروكسين) بلّغنا وقت الحجز.",
+    preparation: "لا يحتاج صيام. يفضل السحب صباحاً. لو بتاخد علاج الغدة: اسحب العينة قبل جرعة اليوم وخدها بعد السحب على طول، وما توقفش العلاج من نفسك. لو بتاخد بيوتين بلّغنا.",
     popular: true,
     keywords: "الغدة الدرقية thyroid tsh ft4 ft3 هرمونات غدة",
     sortOrder: 3,
@@ -143,7 +139,7 @@ export const TEST_SEED: TestSeed[] = [
     sample: "بول – أول بول في الصباح (وسط البول)",
     turnaround: "2–3 أيام",
     preparation:
-      "لا يحتاج صيام. اجمع أول بول في الصباح من وسط البول في علبة نظيفة معقمة، وسلّمها للمعمل في أقرب وقت. لو بتاخد مضاد حيوي بلّغنا.",
+      "لا يحتاج صيام. اجمع أول بول في الصباح من وسط البول في كوب معقم، قبل بدء المضاد الحيوي. سلّمها للمعمل خلال ساعة – ولو هتتأخر حطها في التلاجة (مش الفريزر) وسلّمها في نفس اليوم وبلّغنا بميعاد أخدها.",
     popular: true,
     keywords: "مزرعة بول urine culture sensitivity حساسية ميكروب التهابات مسالك",
     sortOrder: 8,
@@ -265,7 +261,7 @@ export const TEST_SEED: TestSeed[] = [
     sample: "براز – عينة حديثة",
     turnaround: "نفس اليوم – اليوم التالي",
     preparation:
-      "عينة حديثة في علبة نظيفة. بلّغنا لو بتاخد مضاد حيوي أو ديدان (طفيليات) في آخر أسبوعين.",
+      "عينة حديثة في علبة نظيفة. بلّغنا لو بتاخد مضاد حيوي أو علاج ديدان (طفيليات) في آخر أسبوعين.",
     popular: false,
     keywords: "تحليل براز stool analysis طفيليات ديدان",
     sortOrder: 16,
@@ -409,7 +405,7 @@ export const PREP_SEED: PrepSeed[] = [
     sortOrder: 3,
   },
   { testName: "أنسولين صائم", testNameEn: "Insulin / HOMA-IR", instruction: "صيام 8–10 ساعات", sortOrder: 4 },
-  { testName: "وظائف الغدة الدرقية", testNameEn: "TSH · FT4 · FT3", instruction: "لا يحتاج صيام", sortOrder: 5 },
+  { testName: "وظائف الغدة الدرقية", testNameEn: "TSH · FT4 · FT3", instruction: "لا يحتاج صيام – يفضل صباحاً وقبل جرعة علاج الغدة", sortOrder: 5 },
   { testName: "فيتامين د", testNameEn: "25-OH Vitamin D", instruction: "لا يحتاج صيام", sortOrder: 6 },
   { testName: "فيتامين ب12", testNameEn: "Vitamin B12", instruction: "لا يحتاج صيام", sortOrder: 7 },
   { testName: "صورة الدم الكاملة", testNameEn: "CBC", instruction: "لا يحتاج صيام", sortOrder: 8 },
@@ -510,7 +506,7 @@ export const REVIEW_SEED: ReviewSeed[] = [
     name: "Neven E.",
     area: null,
     rating: 5,
-    comment: "ناس قممه في الزوق و الاحترام ومعمل نظيف جدا و منتهى الدقه والأسعار ممتازه",
+    comment: "ناس قمه في الزوق و الاحترام ومعمل نظيف جدا و منتهى الدقه والأسعار ممتازه",
     source: "google",
   },
 ];

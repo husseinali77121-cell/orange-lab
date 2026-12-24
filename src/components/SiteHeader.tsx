@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { Logo, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { LiveHours } from "@/components/LiveHours";
@@ -12,11 +12,9 @@ const LINKS = NAV_LINKS.filter((link) => link.href !== "/");
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  // The menu is open only on the page it was opened on, so a tap on a link closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -78,7 +76,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => setOpenOn(open ? null : pathname)}
           className="ms-auto grid size-11 place-items-center rounded-xl border border-line bg-white lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"

@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { ChevronIcon } from "@/components/Icons";
-import { FASTING_META, normalizeArabic } from "@/lib/booking";
+import { FASTING_META, matchesSearch } from "@/lib/booking";
 import type { TestItem } from "@/lib/content";
+import { TEST_PAGES } from "@/lib/test-pages";
 import { BOOKING_URL, WA, waLink } from "@/lib/site";
 
 type FastingFilter = "all" | "none" | "prep";
@@ -31,16 +33,14 @@ export function TestsExplorer({
   const [fastingFilter, setFastingFilter] = useState<FastingFilter>("all");
 
   const filtered = useMemo(() => {
-    const needle = normalizeArabic(query);
     return tests.filter((test) => {
       if (category !== "الكل" && test.category !== category) return false;
       if (fastingFilter === "none" && test.fasting !== "none") return false;
       if (fastingFilter === "prep" && test.fasting === "none") return false;
-      if (!needle) return true;
-      const haystack = normalizeArabic(
+      return matchesSearch(
         `${test.nameAr} ${test.nameEn} ${test.keywords} ${test.category} ${test.fastingNote}`,
+        query,
       );
-      return haystack.includes(needle);
     });
   }, [tests, query, category, fastingFilter]);
 
@@ -147,7 +147,15 @@ export function TestsExplorer({
                     {test.icon}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-[1.05rem] font-extrabold leading-snug">{test.nameAr}</h3>
+                    <h3 className="text-[1.05rem] font-extrabold leading-snug">
+                      {test.slug in TEST_PAGES ? (
+                        <Link href={`/tests/${test.slug}`} className="hover:text-brand-dark hover:underline">
+                          {test.nameAr}
+                        </Link>
+                      ) : (
+                        test.nameAr
+                      )}
+                    </h3>
                     <p className="text-[13px] font-semibold text-muted" dir="ltr">
                       {test.nameEn}
                     </p>
