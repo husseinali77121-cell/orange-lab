@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://husseinali77121-cell.github.io/orange-lab/sitemap.xml

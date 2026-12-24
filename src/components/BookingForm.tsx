@@ -9,7 +9,9 @@ import {
   buildBookingWhatsAppMessage,
   SERVICE_LABEL,
   TIME_SLOTS,
-  normalizeArabic,
+  dateProblem,
+  matchesSearch,
+  normalizeEgyptPhone,
   type ServiceType,
 } from "@/lib/booking";
 import type { TestItem } from "@/lib/content";
@@ -42,7 +44,6 @@ export function BookingForm({
   const [preferredDate, setPreferredDate] = useState("");
   const [preferredSlot, setPreferredSlot] = useState(TIME_SLOTS[3]);
   const [notes, setNotes] = useState("");
-  const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<BookingResult | null>(null);
 
@@ -53,10 +54,8 @@ export function BookingForm({
   const fastingWarnings = selectedTests.filter((test) => FASTING_META[test.fasting].warn);
 
   const visibleTests = useMemo(() => {
-    const needle = normalizeArabic(testQuery);
-    if (!needle) return tests;
     return tests.filter((test) =>
-      normalizeArabic(`${test.nameAr} ${test.nameEn} ${test.keywords} ${test.category}`).includes(needle),
+      matchesSearch(`${test.nameAr} ${test.nameEn} ${test.keywords} ${test.category}`, testQuery),
     );
   }, [tests, testQuery]);
 
@@ -66,7 +65,7 @@ export function BookingForm({
     );
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
 
@@ -74,7 +73,8 @@ export function BookingForm({
       setError("اكتب الاسم بالكامل.");
       return;
     }
-    if (!/^(\+?20|0)?1[0125]\d{8}$/.test(phone.replace(/[\s-]/g, ""))) {
+    const cleanPhone = normalizeEgyptPhone(phone);
+    if (!cleanPhone) {
       setError("رقم الموبايل لازم يكون رقم مصري صحيح (مثال: 01012345678).");
       return;
     }
@@ -88,18 +88,18 @@ export function BookingForm({
         return;
       }
     }
-    if (selectedTests.length === 0 && notes.trim().length < 5) {
-      setError("اختار التحاليل المطلوبة أو اكتبها في الملاحظات.");
+    const badDate = dateProblem(preferredDate, serviceType, minDate, maxDate);
+    if (badDate) {
+      setError(badDate);
       return;
     }
 
-    setSending(true);
     setResult({
       reference: "",
       message: buildBookingWhatsAppMessage(
         {
           patientName,
-          phone,
+          phone: cleanPhone,
           serviceType,
           tests: selectedTests.map((test) => ({ slug: test.slug, nameAr: test.nameAr })),
           area: serviceType === "home" ? area : "",
@@ -111,17 +111,16 @@ export function BookingForm({
         "",
       ),
     });
-    setSending(false);
   }
 
   if (result) {
     return (
       <div className="card space-y-5 text-center">
-        <div className="mx-auto grid size-16 place-items-center rounded-full bg-green-50 text-3xl">✅</div>
+        <div className="mx-auto grid size-16 place-items-center rounded-full bg-amber-50 text-3xl">📲</div>
         <div className="space-y-1.5">
-          <h2 className="text-2xl font-extrabold">طلبك جاهز</h2>
+          <h2 className="text-2xl font-extrabold">فاضل خطوة: ابعت الطلب على واتساب</h2>
           <p className="text-[15px] text-muted">
-            راجع التفاصيل تحت، وابعت الطلب على واتساب عشان نحجز لك الميعاد ونأكد التعليمات.
+            الطلب لسه ماوصلش للمعمل. راجع التفاصيل واضغط الزرار الأخضر، وبعدين «إرسال» جوه واتساب.
           </p>
         </div>
 
@@ -130,7 +129,7 @@ export function BookingForm({
             <b>الخدمة:</b> {SERVICE_LABEL[serviceType]}
           </p>
           <p>
-            <b>التحاليل:</b> {selectedTests.map((test) => test.nameAr).join("، ") || "مكتوبة في الملاحظات"}
+            <b>التحاليل:</b> {selectedTests.map((test) => test.nameAr).join("، ") || (notes.trim() ? "مكتوبة في الملاحظات" : "هنحددها معاك على واتساب")}
           </p>
           <p>
             <b>الاسم:</b> {patientName} · <b>الموبايل:</b>{" "}
@@ -432,8 +431,8 @@ export function BookingForm({
             </p>
           )}
 
-          <button type="submit" disabled={sending} className="btn btn-primary w-full">
-            {sending ? "جاري التسجيل…" : "أكد طلب الحجز"}
+          <button type="submit" className="btn btn-primary w-full">
+            التالي: راجع وابعت على واتساب
           </button>
 
           <a
