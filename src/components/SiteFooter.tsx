@@ -46,8 +46,6 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
-            </li>
-            <li>
               <Link href="/privacy" className="hover:text-brand-dark">
                 سياسة الخصوصية
               </Link>

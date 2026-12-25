@@ -1,5 +1,5 @@
 /** Pure helpers for bookings, phone numbers and Arabic search. */
-import { OPEN_DAYS } from "./hours.ts";
+import { CLOSE_HOUR, OPEN_DAYS } from "./hours.ts";
 
 export const SERVICE_TYPES = ["lab", "home"] as const;
 export type ServiceType = (typeof SERVICE_TYPES)[number];
@@ -45,6 +45,7 @@ export function normalizeEgyptPhone(raw: string): string | null {
 export function normalizeArabic(value: string) {
   return String(value ?? "")
     .toLowerCase()
+    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))) // ب١٢ is ب12
     .replace(/[أإآٱ]/g, "ا")
     .replace(/[ىئ]/g, "ي")
     .replace(/ة/g, "ه")
@@ -61,18 +62,27 @@ export function matchesSearch(text: string, query: string): boolean {
   const words = normalizeArabic(query)
     .split(/[\s,،]+/)
     .filter((word) => word && !SKIP_WORDS.has(word))
-    .map((word) => (word.length > 4 && word.startsWith("ال") ? word.slice(2) : word));
+    .map((word) => (word.length > 3 && word.startsWith("ال") ? word.slice(2) : word));
   return words.every((word) => haystack.includes(word));
 }
 
 /** Why a chosen date cannot be used, or null. `noValidate` turns off the browser's own min/max check. */
-export function dateProblem(date: string, serviceType: ServiceType, min: string, max: string): string | null {
+export function dateProblem(
+  date: string,
+  serviceType: ServiceType,
+  min: string,
+  max: string,
+  cairoHour = 0,
+): string | null {
   if (!date) return null;
   if (date < min) return "التاريخ ده فات – اختار تاريخ من النهارده.";
   if (date > max) return "التاريخ بعيد شوية – اختار ميعاد خلال شهرين.";
   const day = new Date(`${date}T12:00:00Z`).getUTCDay();
   if (serviceType === "lab" && !OPEN_DAYS.includes(day)) {
     return "الفرع مغلق الخميس والجمعة – اختار يوم تاني، أو اختار سحب منزلي.";
+  }
+  if (serviceType === "lab" && date === min && cairoHour >= CLOSE_HOUR) {
+    return "الفرع قفل النهارده الساعة 10 – اختار يوم تاني.";
   }
   return null;
 }

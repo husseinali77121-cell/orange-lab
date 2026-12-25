@@ -15,6 +15,7 @@ import {
   type ServiceType,
 } from "@/lib/booking";
 import type { TestItem } from "@/lib/content";
+import { cairoNow } from "@/lib/hours";
 import { AREAS, WA, waLink } from "@/lib/site";
 
 type BookingResult = { reference: string; message: string };
@@ -88,7 +89,7 @@ export function BookingForm({
         return;
       }
     }
-    const badDate = dateProblem(preferredDate, serviceType, minDate, maxDate);
+    const badDate = dateProblem(preferredDate, serviceType, minDate, maxDate, cairoNow().getHours());
     if (badDate) {
       setError(badDate);
       return;
