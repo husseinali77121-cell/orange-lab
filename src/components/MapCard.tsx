@@ -34,8 +34,8 @@ export function MapCard() {
       try {
         await navigator.share(payload);
         return;
-      } catch {
-        /* user cancelled – fall back to WhatsApp */
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return; // closed the share list on purpose
       }
     }
     window.open(`https://wa.me/?text=${encodeURIComponent(`${payload.text}\n${payload.url}`)}`, "_blank");

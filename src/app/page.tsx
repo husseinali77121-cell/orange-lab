@@ -299,7 +299,7 @@ export default async function HomePage() {
             <h2 className="sec-title">تقييمات حقيقية من عملاء فرع لاسيتيه</h2>
             <p className="lead">
               كلام عملاء فرع لاسيتيه زي ما كتبوه على جوجل ماب – عن السحب المنزلي وسرعة النتيجة
-              والنظافة والتعامل. وتقدر تضيف تقييمك من الموقع.
+              والنظافة والتعامل. وتقدر تضيف تقييمك على جوجل.
             </p>
           </div>
           <Link href="/reviews" className="btn btn-outline btn-sm">
@@ -319,9 +319,14 @@ export default async function HomePage() {
               >
                 ⭐ اقرأ التقييمات على جوجل
               </a>
-              <Link href="/reviews#rate" className="btn btn-primary btn-sm w-full">
-                قيّم تجربتك
-              </Link>
+              <a
+                href={SITE.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary btn-sm w-full"
+              >
+                قيّم تجربتك على جوجل
+              </a>
             </div>
             <p className="text-[12px] leading-relaxed text-muted">{REVIEWS_NOTE}</p>
           </div>

@@ -79,7 +79,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم – اليوم التالي",
     preparation: "لا يحتاج صيام.",
     popular: true,
-    keywords: "فيتامين د vitamin d vit d عظام",
+    keywords: "فيتامين د دال vitamin d vit d d3 عظام",
     sortOrder: 4,
   },
   {
@@ -125,7 +125,7 @@ export const TEST_SEED: TestSeed[] = [
     preparation:
       "يفضل صيام 10–12 ساعة (مياه وأدويتك فقط)، أو من غير صيام لو طبيبك سمح. تجنب الوجبات الدسمة جداً اليوم اللي قبل التحليل.",
     popular: true,
-    keywords: "صورة الدهون lipid cholesterol hdl ldl triglycerides كوليسترول دهون",
+    keywords: "صورة الدهون lipid cholesterol hdl ldl triglycerides كوليسترول دهون ثلاثية",
     sortOrder: 7,
   },
   {

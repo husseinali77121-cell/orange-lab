@@ -17,6 +17,8 @@ test("search: any word order, with or without تحليل and ال", () => {
     assert.ok(matchesSearch(thyroid, q), q);
   }
   assert.ok(!matchesSearch(thyroid, "سكر"));
+  assert.ok(matchesSearch("صورة دم كاملة", "صورة الدم"));
+  assert.ok(matchesSearch("فيتامين ب12", "فيتامين ب١٢"));
 });
 
 test("dates: past, too far, and the branch's closed days", () => {
@@ -28,6 +30,9 @@ test("dates: past, too far, and the branch's closed days", () => {
   assert.match(check("2026-12-25", "lab") ?? "", /مغلق/); // Friday
   assert.equal(check("2026-12-25", "home"), null);
   assert.equal(check("2026-12-26", "lab"), null);
+  assert.match(dateProblem("2026-12-26", "lab", "2026-12-26", "2027-02-22", 22) ?? "", /قفل/);
+  assert.equal(dateProblem("2026-12-26", "lab", "2026-12-26", "2027-02-22", 21), null);
+  assert.equal(dateProblem("2026-12-26", "home", "2026-12-26", "2027-02-22", 23), null);
 });
 
 test("message without chosen tests says so", () => {
