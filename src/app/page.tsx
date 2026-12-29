@@ -37,7 +37,7 @@ export default async function HomePage() {
               معمل تحاليل في الحصري… <span className="block text-brand">وسحب عينات في بيتك</span>
             </h1>
             <p className="mt-3 max-w-[560px] text-[1.05rem] text-muted">
-              احجز تحاليلك في المعمل أو من بيتك في 6 أكتوبر والشيخ زايد. هتستلم نتايجك إلكترونيًا بعد مراجعة أخصائي المعمل.
+              احجز تحاليلك في المعمل أو من بيتك في 6 أكتوبر والشيخ زايد.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
