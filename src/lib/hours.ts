@@ -4,6 +4,19 @@ export const OPEN_DAYS = [6, 0, 1, 2, 3];
 export const OPEN_HOUR = 9;
 export const CLOSE_HOUR = 22;
 
+/**
+ * Days the branch is closed on top of Thursday and Friday (Eid, a public
+ * holiday…): "YYYY-MM-DD": "the reason, as the visitor reads it". The live
+ * hours and the booking form both read it.
+ * Example: "2027-01-25": "إجازة 25 يناير".
+ */
+export const CLOSED_DATES: Record<string, string> = {};
+
+/** YYYY-MM-DD of a local Date. */
+export function dateKey(date: Date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
 const DAY_NAMES: Record<number, string> = {
   0: "الأحد",
   1: "الاثنين",
@@ -40,11 +53,15 @@ export type OpenState = {
   detail: string;
 };
 
-export function getOpenState(now: Date = new Date()): OpenState {
+export function getOpenState(now: Date = new Date(), closedDates = CLOSED_DATES): OpenState {
   const local = cairoNow(now);
   const today = local.getDay();
   const minutes = local.getHours() * 60 + local.getMinutes();
-  const openToday = OPEN_DAYS.includes(today);
+  const isOpenDay = (offset: number) => {
+    const date = new Date(local.getFullYear(), local.getMonth(), local.getDate() + offset);
+    return OPEN_DAYS.includes(date.getDay()) && !(dateKey(date) in closedDates);
+  };
+  const openToday = isOpenDay(0);
   const isOpen = openToday && minutes >= OPEN_HOUR * 60 && minutes < CLOSE_HOUR * 60;
   const todayLabel = DAY_NAMES[today];
   const todayHours = openToday ? "9 ص – 10 م" : "مغلق";
@@ -60,18 +77,14 @@ export function getOpenState(now: Date = new Date()): OpenState {
     detail = "المعمل هيفتح النهارده الساعة 9 الصبح.";
   } else {
     // find the next open day
-    let nextDay = today;
-    for (let i = 1; i <= 7; i += 1) {
-      const candidate = (today + i) % 7;
-      if (OPEN_DAYS.includes(candidate)) {
-        nextDay = candidate;
-        break;
-      }
-    }
+    let ahead = 1;
+    while (ahead < 30 && !isOpenDay(ahead)) ahead += 1;
     short =
-      nextDay === (today + 1) % 7
+      ahead === 1
         ? "مغلق – هيفتح بكرة 9 ص"
-        : `مغلق – هيفتح ${DAY_NAMES[nextDay]} 9 ص`;
+        : ahead < 7
+          ? `مغلق – هيفتح ${DAY_NAMES[(today + ahead) % 7]} 9 ص`
+          : "مغلق حالياً";
     detail =
       "المعمل مغلق حالياً. السحب المنزلي متاح بالحجز المسبق – ابعت لنا على واتساب.";
   }

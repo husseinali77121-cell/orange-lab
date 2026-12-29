@@ -51,7 +51,7 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               className={`rounded-[10px] px-2.5 py-2 text-[14px] font-semibold transition ${
-                isActive(link.href) ? "bg-brand-soft text-brand-dark" : "text-ink hover:bg-brand-soft/70"
+                isActive(link.href) ? "bg-brand-soft text-brand-deep" : "text-ink hover:bg-brand-soft/70"
               }`}
             >
               {link.label}
@@ -103,7 +103,7 @@ export function SiteHeader() {
         >
           <Link
             href="/"
-            className={`rounded-xl px-3 py-2.5 font-semibold ${isActive("/") ? "bg-brand-soft text-brand-dark" : "hover:bg-brand-soft/60"}`}
+            className={`rounded-xl px-3 py-2.5 font-semibold ${isActive("/") ? "bg-brand-soft text-brand-deep" : "hover:bg-brand-soft/60"}`}
           >
             الرئيسية
           </Link>
@@ -112,7 +112,7 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               className={`rounded-xl px-3 py-2.5 font-semibold ${
-                isActive(link.href) ? "bg-brand-soft text-brand-dark" : "hover:bg-brand-soft/60"
+                isActive(link.href) ? "bg-brand-soft text-brand-deep" : "hover:bg-brand-soft/60"
               }`}
             >
               {link.label}

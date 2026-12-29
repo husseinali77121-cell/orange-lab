@@ -42,6 +42,9 @@ export function ReviewSummary({
                 : ` (${summary.googleCount} على Google)`
               : ""}
           </span>
+          {summary.readOn && (
+            <span className="block text-[12px] text-muted">الرقم بتاريخ {formatDate(`${summary.readOn}T12:00:00Z`)}</span>
+          )}
         </span>
       </div>
 
@@ -69,7 +72,7 @@ export function ReviewCard({ review, clamp = false }: { review: ReviewItem; clam
   return (
     <article className="card flex h-full flex-col gap-3">
       <header className="flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-brand-soft text-lg font-extrabold text-brand-dark">
+        <span className="grid size-11 place-items-center rounded-full bg-brand-soft text-lg font-extrabold text-brand-deep">
           {initials(review.name)}
         </span>
         <span className="min-w-0">

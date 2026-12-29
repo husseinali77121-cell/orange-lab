@@ -26,6 +26,10 @@ jobs:
           node-version: 22
           cache: npm
 
+      # Plain Node, no packages needed: wrong medical text or hours stop the build here
+      - name: Run the tests
+        run: npm test
+
       - name: Install dependencies
         run: npm ci
 
@@ -41,6 +45,9 @@ jobs:
           cp -R img/. out/img/
           cp og.png out/og.png
           cp favicon.svg out/favicon.svg
+
+      - name: Check the built pages
+        run: node scripts/check-built.mjs
 
       - uses: actions/configure-pages@v5
 

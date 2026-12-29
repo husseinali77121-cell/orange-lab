@@ -5,9 +5,9 @@ import { useMemo, useState } from "react";
 
 import { ChevronIcon } from "@/components/Icons";
 import { FASTING_META, matchesSearch } from "@/lib/booking";
-import type { TestItem } from "@/lib/content";
+import { isFastingTest, testSearchText, type TestItem } from "@/lib/content";
 import { TEST_PAGES } from "@/lib/test-pages";
-import { BOOKING_URL, WA, waLink } from "@/lib/site";
+import { BOOKING_URL, DIABETES_FASTING_SHORT, WA, waLink } from "@/lib/site";
 
 type FastingFilter = "all" | "none" | "prep";
 
@@ -36,11 +36,8 @@ export function TestsExplorer({
     return tests.filter((test) => {
       if (category !== "الكل" && test.category !== category) return false;
       if (fastingFilter === "none" && test.fasting !== "none") return false;
-      if (fastingFilter === "prep" && test.fasting === "none") return false;
-      return matchesSearch(
-        `${test.nameAr} ${test.nameEn} ${test.keywords} ${test.category} ${test.fastingNote}`,
-        query,
-      );
+      if (fastingFilter === "prep" && test.fasting === "none" && !test.needsPrep) return false;
+      return matchesSearch(testSearchText(test), query);
     });
   }, [tests, query, category, fastingFilter]);
 
@@ -90,7 +87,7 @@ export function TestsExplorer({
               aria-pressed={category === item}
               className={`rounded-full border px-3 py-1.5 text-[13px] font-bold transition ${
                 category === item
-                  ? "border-brand bg-brand-soft text-brand-dark"
+                  ? "border-brand bg-brand-soft text-brand-deep"
                   : "border-line bg-white text-ink hover:border-brand/60"
               }`}
             >
@@ -182,6 +179,11 @@ export function TestsExplorer({
                       <b>نوع العينة:</b> {test.sample} · <b>ميعاد النتيجة:</b> {test.turnaround}
                     </p>
                     <p className="text-muted">{test.fastingNote}</p>
+                    {isFastingTest(test) && (
+                      <p className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 font-semibold text-amber-900">
+                        ⚠️ {DIABETES_FASTING_SHORT}
+                      </p>
+                    )}
                     <p className="text-[12.5px] text-muted">
                       السعر بيتأكد على واتساب حسب التحليل والروشتة – من غير أي التزام.
                     </p>

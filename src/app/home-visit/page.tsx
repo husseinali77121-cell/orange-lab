@@ -71,7 +71,7 @@ export default function HomeVisitPage() {
         <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {HOME_VISIT_STEPS.map((step, index) => (
             <li key={step.title} className="card">
-              <span className="grid size-9 place-items-center rounded-full bg-brand text-base font-extrabold text-white">
+              <span className="grid size-9 place-items-center rounded-full bg-brand-dark text-base font-extrabold text-white">
                 {index + 1}
               </span>
               <h3 className="mt-3 text-[1.02rem] font-extrabold">{step.title}</h3>
@@ -184,13 +184,13 @@ export default function HomeVisitPage() {
       </section>
 
       <section className="wrap pb-16 pt-2">
-        <div className="rounded-card bg-linear-to-l from-brand-dark to-brand p-7 text-center text-white sm:p-9">
+        <div className="rounded-card bg-linear-to-l from-brand-deep to-brand-dark p-7 text-center text-white sm:p-9">
           <h2 className="text-2xl font-extrabold">محتاج زيارة في نفس اليوم؟</h2>
           <p className="mx-auto mt-2 max-w-[560px] text-[15px] text-white/90">
             ابعت لنا وهنقولك المواعيد المتاحة – الخدمة متاحة بالحجز المسبق حتى في أيام إجازة الفرع.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-            <a href={`${BOOKING_URL}?type=home`} className="btn bg-white text-brand-dark hover:bg-brand-soft">
+            <a href={`${BOOKING_URL}?type=home`} className="btn bg-white text-brand-deep hover:bg-brand-soft">
               احجز من الموقع
             </a>
             <a

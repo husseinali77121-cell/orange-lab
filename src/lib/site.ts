@@ -122,11 +122,27 @@ export const GALLERY = [
   { src: "/img/waiting-area.webp", caption: "منطقة الانتظار", alt: "منطقة انتظار المرضى في معمل أورانج" },
 ];
 
+/**
+ * Fasting with diabetes medicine can drop the blood sugar. The wording follows
+ * Diabète Québec (no insulin or tablets while fasting, first appointment, eat and
+ * take them right after the draw) and Kaiser Permanente (ask the doctor first;
+ * under 70 before leaving means eat and rebook), and CDC on treating a low (juice or sugar, then a meal).
+ */
+export const DIABETES_FASTING = [
+  "اسأل طبيبك قبل يوم التحليل تعمل إيه في الجرعة، وما تاخدش الأنسولين أو دوا السكر وانت صايم إلا لو طبيبك قالك كده.",
+  "احجز أول ميعاد الصبح، وهات معاك أكلك ودواك عشان تاكل بعد السحب على طول وتاخد جرعتك زي ما طبيبك قالك.",
+  "قيس السكر قبل ما تنزل: لو أقل من 70، أو حسيت برعشة أو عرق أو دوخة، خد عصير أو سكر فوراً وبعدها كُل، وكلّمنا نأجل الميعاد.",
+];
+
+/** The same rule in one line, next to every fasting test and in the booking. */
+export const DIABETES_FASTING_SHORT =
+  "بتاخد أنسولين أو دوا سكر؟ اسأل طبيبك عن الجرعة قبل ما تصوم، واحجز أول ميعاد الصبح. لو حسيت برعشة أو عرق أو دوخة، خد عصير أو سكر فوراً وكلّمنا.";
+
 /** General preparation rules shown on the preparation page. */
 export const GENERAL_PREP_RULES = [
+  "الصيام يعني مياه بس: من غير أكل ولا عصير، ولا شاي أو قهوة (حتى من غير سكر)، ولا لبان ولا سجاير.",
   "المياه مسموحة أثناء الصيام ولا تكسره.",
-  "الصيام يعني بدون أكل أو عصير أو شاي/قهوة بسكر أو لبان.",
-  "لا توقف أي دواء من غير ما تسأل طبيبك – وبلغنا بأدويتك.",
+  "ما توقفش أي دواء من نفسك – اسأل طبيبك، وبلّغنا بأدويتك. أدوية السكر والأنسولين مع الصيام ليها تعليمات لوحدها تحت.",
   "تجنب المجهود العنيف والوجبات الدسمة جداً في اليوم السابق.",
   "مكملات البيوتين (للشعر) ممكن تأثر على بعض تحاليل الهرمونات – بلّغنا بيها، وغالباً بتتوقف يومين على الأقل قبل التحليل (والجرعات العالية مدة أطول) بعد استشارة طبيبك.",
 ];
