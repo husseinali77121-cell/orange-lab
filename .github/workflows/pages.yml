@@ -46,6 +46,9 @@ jobs:
           cp og.png out/og.png
           cp favicon.svg out/favicon.svg
 
+      - name: Check the built pages
+        run: node scripts/check-built.mjs
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
