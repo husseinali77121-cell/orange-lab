@@ -32,7 +32,7 @@ export default async function HomePage() {
               <PinIcon className="size-4" />
               الحصري – لاسيتيه مول – 6 أكتوبر
             </span>
-            <p className="mt-4 text-lg font-extrabold text-brand sm:text-xl">{SITE.slogan}</p>
+            <p className="mt-4 text-lg font-extrabold text-brand-deep sm:text-xl">{SITE.slogan}</p>
             <h1 className="mt-2 text-[clamp(1.85rem,5vw,3rem)] font-extrabold leading-[1.3]">
               معمل تحاليل في الحصري… <span className="block text-brand">وسحب عينات في بيتك</span>
             </h1>
@@ -202,7 +202,7 @@ export default async function HomePage() {
           <ol className="mt-6 grid gap-4 sm:grid-cols-3">
             {HOME_VISIT_STEPS.slice(0, 3).map((step, index) => (
               <li key={step.title} className="card">
-                <span className="grid size-9 place-items-center rounded-full bg-brand text-base font-extrabold text-white">
+                <span className="grid size-9 place-items-center rounded-full bg-brand-dark text-base font-extrabold text-white">
                   {index + 1}
                 </span>
                 <h3 className="mt-3 text-[1.05rem] font-extrabold">{step.title}</h3>
@@ -465,14 +465,14 @@ export default async function HomePage() {
 
       {/* ---------------------------------------------------------------- cta */}
       <section className="wrap pb-16">
-        <div className="rounded-card bg-linear-to-l from-brand-dark to-brand p-7 text-center text-white sm:p-10">
+        <div className="rounded-card bg-linear-to-l from-brand-deep to-brand-dark p-7 text-center text-white sm:p-10">
           <h2 className="text-2xl font-extrabold sm:text-3xl">جاهز تحجز؟</h2>
           <p className="mx-auto mt-2 max-w-[560px] text-[15px] text-white/90">
             احجز من الموقع في أقل من دقيقة، أو ابعت لنا على واتساب اسم التحاليل وهنرد عليك
             بالتعليمات والمواعيد. وما تشيلش هم… راحتك أهم.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-            <a href={BOOKING_URL} className="btn bg-white text-brand-dark hover:bg-brand-soft">
+            <a href={BOOKING_URL} className="btn bg-white text-brand-deep hover:bg-brand-soft">
               احجز موعد
             </a>
             <a

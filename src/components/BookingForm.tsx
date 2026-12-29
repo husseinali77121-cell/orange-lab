@@ -1,24 +1,54 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { WhatsAppIcon } from "@/components/Icons";
 import {
+  ANY_SLOT,
   FASTING_META,
   buildBookingWhatsAppMessage,
   SERVICE_LABEL,
-  TIME_SLOTS,
   dateProblem,
+  isLateForFasting,
   matchesSearch,
-  normalizeEgyptPhone,
+  normalizePhone,
+  slotProblem,
+  slotsFor,
+  testsLine,
+  type BookingInput,
   type ServiceType,
 } from "@/lib/booking";
-import type { TestItem } from "@/lib/content";
+import { isFastingTest, testSearchText, type TestItem } from "@/lib/content";
+import { cairoDateInputValue } from "@/lib/format";
 import { cairoNow } from "@/lib/hours";
-import { AREAS, WA, waLink } from "@/lib/site";
+import { AREAS, DIABETES_FASTING_SHORT, WA, waLink } from "@/lib/site";
 
-type BookingResult = { reference: string; message: string };
+type BookingResult = { booking: BookingInput; message: string };
+
+/** What a fasting test asks of the visitor: shown while choosing and again before sending. */
+function FastingReminder({ tests, slot }: { tests: TestItem[]; slot: string }) {
+  const fasting = tests.filter(isFastingTest);
+  if (fasting.length === 0) return null;
+  return (
+    <div className="space-y-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-start text-[13px] font-semibold text-amber-900">
+      <p>⚠️ قبل السحب:</p>
+      <ul className="space-y-1">
+        {fasting.map((test) => (
+          <li key={test.slug}>
+            {test.nameAr}: {test.fastingNote}
+          </li>
+        ))}
+      </ul>
+      <p>
+        {isLateForFasting(slot)
+          ? "الميعاد اللي اخترته متأخر على الصيام – الصباحي أريح لك."
+          : "الأفضل تيجي بدري الصبح وانت صايم من بالليل."}
+      </p>
+      <p>{DIABETES_FASTING_SHORT}</p>
+    </div>
+  );
+}
 
 export function BookingForm({
   tests,
@@ -43,22 +73,38 @@ export function BookingForm({
   const [area, setArea] = useState("");
   const [address, setAddress] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
-  const [preferredSlot, setPreferredSlot] = useState(TIME_SLOTS[3]);
+  const [preferredSlot, setPreferredSlot] = useState(ANY_SLOT);
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<BookingResult | null>(null);
+  const reviewTitle = useRef<HTMLHeadingElement>(null);
+
+  // The form is replaced by the review step: take the reader and the screen there
+  useEffect(() => {
+    if (result) reviewTitle.current?.focus();
+  }, [result]);
 
   const selectedTests = useMemo(
     () => tests.filter((test) => selected.includes(test.slug)),
     [tests, selected],
   );
-  const fastingWarnings = selectedTests.filter((test) => FASTING_META[test.fasting].warn);
+  // Tests with something to do first that is not fasting: the timing, the cup, the medicine
+  const prepWarnings = selectedTests.filter(
+    (test) => !isFastingTest(test) && (test.needsPrep || FASTING_META[test.fasting].warn),
+  );
 
   const visibleTests = useMemo(() => {
     return tests.filter((test) =>
-      matchesSearch(`${test.nameAr} ${test.nameEn} ${test.keywords} ${test.category}`, testQuery),
+      matchesSearch(testSearchText(test), testQuery),
     );
   }, [tests, testQuery]);
+  // A name the list does not have goes with the request instead of getting lost
+  const otherTest = visibleTests.length === 0 ? testQuery.trim() : "";
+
+  function chooseType(type: ServiceType) {
+    setServiceType(type);
+    if (!slotsFor(type).includes(preferredSlot)) setPreferredSlot(ANY_SLOT);
+  }
 
   function toggleTest(slug: string) {
     setSelected((current) =>
@@ -74,9 +120,9 @@ export function BookingForm({
       setError("اكتب الاسم بالكامل.");
       return;
     }
-    const cleanPhone = normalizeEgyptPhone(phone);
+    const cleanPhone = normalizePhone(phone);
     if (!cleanPhone) {
-      setError("رقم الموبايل لازم يكون رقم مصري صحيح (مثال: 01012345678).");
+      setError("اكتب رقم موبايل صحيح (مثال: 01012345678)، ولو رقم من بره مصر ابدأه بـ + وكود الدولة.");
       return;
     }
     if (serviceType === "home") {
@@ -84,42 +130,46 @@ export function BookingForm({
         setError("اختار المنطقة عشان نقدر نحدد رسوم الزيارة والميعاد.");
         return;
       }
-      if (address.trim().length < 8) {
+      if (address.trim().length < 5) {
         setError("اكتب العنوان بالتفصيل (الشارع، رقم العمارة، الدور).");
         return;
       }
     }
-    const badDate = dateProblem(preferredDate, serviceType, minDate, maxDate, cairoNow().getHours());
+    // Counted now, not when the page opened: the tab may have been open since yesterday
+    const today = cairoDateInputValue(0);
+    const hour = cairoNow().getHours();
+    const badDate =
+      dateProblem(preferredDate, serviceType, today, cairoDateInputValue(60), hour) ??
+      slotProblem(preferredDate, preferredSlot, today, hour);
     if (badDate) {
       setError(badDate);
       return;
     }
 
-    setResult({
-      reference: "",
-      message: buildBookingWhatsAppMessage(
-        {
-          patientName,
-          phone: cleanPhone,
-          serviceType,
-          tests: selectedTests.map((test) => ({ slug: test.slug, nameAr: test.nameAr })),
-          area: serviceType === "home" ? area : "",
-          address: serviceType === "home" ? address : "",
-          preferredDate,
-          preferredSlot,
-          notes,
-        },
-        "",
-      ),
-    });
+    const booking: BookingInput = {
+      patientName: patientName.trim(),
+      phone: cleanPhone,
+      serviceType,
+      tests: selectedTests.map((test) => ({ slug: test.slug, nameAr: test.nameAr })),
+      area: serviceType === "home" ? area : "",
+      address: serviceType === "home" ? address.trim() : "",
+      preferredDate,
+      preferredSlot,
+      notes: notes.trim(),
+      otherTest,
+    };
+    setResult({ booking, message: buildBookingWhatsAppMessage(booking) });
   }
 
   if (result) {
+    const { booking } = result;
     return (
       <div className="card space-y-5 text-center">
         <div className="mx-auto grid size-16 place-items-center rounded-full bg-amber-50 text-3xl">📲</div>
         <div className="space-y-1.5">
-          <h2 className="text-2xl font-extrabold">فاضل خطوة: ابعت الطلب على واتساب</h2>
+          <h2 ref={reviewTitle} tabIndex={-1} className="text-2xl font-extrabold outline-none">
+            فاضل خطوة: ابعت الطلب على واتساب
+          </h2>
           <p className="text-[15px] text-muted">
             الطلب لسه ماوصلش للمعمل. راجع التفاصيل واضغط الزرار الأخضر، وبعدين «إرسال» جوه واتساب.
           </p>
@@ -127,26 +177,32 @@ export function BookingForm({
 
         <div className="rounded-2xl bg-cream p-4 text-start text-[14.5px]">
           <p>
-            <b>الخدمة:</b> {SERVICE_LABEL[serviceType]}
+            <b>الخدمة:</b> {SERVICE_LABEL[booking.serviceType]}
           </p>
           <p>
-            <b>التحاليل:</b> {selectedTests.map((test) => test.nameAr).join("، ") || (notes.trim() ? "مكتوبة في الملاحظات" : "هنحددها معاك على واتساب")}
+            <b>التحاليل:</b> {testsLine(booking)}
           </p>
           <p>
-            <b>الاسم:</b> {patientName} · <b>الموبايل:</b>{" "}
-            <span dir="ltr">{phone}</span>
+            <b>الاسم:</b> {booking.patientName} · <b>الموبايل:</b>{" "}
+            <span dir="ltr">{booking.phone}</span>
           </p>
-          {serviceType === "home" && (
+          {booking.serviceType === "home" && (
             <p>
-              <b>العنوان:</b> {area} – {address}
+              <b>العنوان:</b> {booking.area} – {booking.address}
             </p>
           )}
-          {preferredDate && (
-            <p>
-              <b>الموعد المناسب:</b> <span dir="ltr">{preferredDate}</span> – {preferredSlot}
+          <p>
+            <b>الموعد المناسب:</b>{" "}
+            {booking.preferredDate ? <span dir="ltr">{booking.preferredDate}</span> : "أي يوم"} – {booking.preferredSlot}
+          </p>
+          {booking.notes && (
+            <p className="whitespace-pre-line">
+              <b>ملاحظات:</b> {booking.notes}
             </p>
           )}
         </div>
+
+        <FastingReminder tests={selectedTests} slot={booking.preferredSlot} />
 
         <div className="flex flex-wrap justify-center gap-2.5">
           <a
@@ -179,7 +235,7 @@ export function BookingForm({
               <button
                 key={type}
                 type="button"
-                onClick={() => setServiceType(type)}
+                onClick={() => chooseType(type)}
                 aria-pressed={serviceType === type}
                 className={`rounded-2xl border-2 p-3.5 text-start transition ${
                   serviceType === type
@@ -252,7 +308,7 @@ export function BookingForm({
             })}
             {visibleTests.length === 0 && (
               <p className="col-span-full p-3 text-center text-[13.5px] text-muted">
-                مفيش تحليل بالاسم ده في القائمة – اكتبه في الملاحظات تحت وهنراجعه.
+                مفيش تحليل بالاسم ده في القائمة – هنبعت «{otherTest}» مع طلبك والمعمل يرد عليك.
               </p>
             )}
           </div>
@@ -368,7 +424,7 @@ export function BookingForm({
               onChange={(event) => setPreferredSlot(event.target.value)}
               className="field"
             >
-              {TIME_SLOTS.map((slot) => (
+              {slotsFor(serviceType).map((slot) => (
                 <option key={slot} value={slot}>
                   {slot}
                 </option>
@@ -419,9 +475,13 @@ export function BookingForm({
             </p>
           )}
 
-          {fastingWarnings.length > 0 && (
+          {otherTest && <p className="text-[13.5px]">🔎 {otherTest} (مش في قائمة الموقع)</p>}
+
+          <FastingReminder tests={selectedTests} slot={preferredSlot} />
+
+          {prepWarnings.length > 0 && (
             <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] font-semibold text-amber-900">
-              ⚠️ فيه تحاليل محتاجة تحضير: {fastingWarnings.map((test) => test.nameAr).join("، ")}. راجع صفحة
+              ⚠️ فيه تحاليل محتاجة تحضير: {prepWarnings.map((test) => test.nameAr).join("، ")}. راجع صفحة
               تعليمات قبل التحليل.
             </p>
           )}

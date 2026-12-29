@@ -1,11 +1,10 @@
 import Link from "next/link";
 
+import { CurrentYear } from "@/components/CurrentYear";
 import { Logo, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { BOOKING_URL, DISCLAIMER, NAV_LINKS, SITE, WA, telLink, waLink } from "@/lib/site";
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="border-t border-line bg-white">
       <div className="wrap grid gap-8 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -110,7 +109,7 @@ export function SiteFooter() {
         <div className="wrap space-y-2 py-5 pb-24 text-[12.5px] text-muted lg:pb-5">
           <p>{DISCLAIMER}</p>
           <p>
-            © {year} Orange Lab – معمل أورانج للتحاليل الطبية. كل الحقوق محفوظة.
+            © <CurrentYear builtIn={new Date().getFullYear()} /> Orange Lab – معمل أورانج للتحاليل الطبية. كل الحقوق محفوظة.
           </p>
         </div>
       </div>

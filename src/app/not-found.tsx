@@ -1,7 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { WhatsAppIcon } from "@/components/Icons";
 import { WA, waLink } from "@/lib/site";
+
+// Next adds its own noindex to this page; the layout's robots, canonical and share tags are the home page's.
+export const metadata: Metadata = {
+  title: "الصفحة مش موجودة",
+  description: "الصفحة اللي بتدور عليها مش موجودة على موقع معمل أورانج.",
+  robots: null,
+  alternates: null,
+  openGraph: null,
+  twitter: null,
+};
 
 export default function NotFound() {
   return (

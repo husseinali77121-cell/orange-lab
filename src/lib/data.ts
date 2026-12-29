@@ -51,6 +51,8 @@ export type RatingSummary = {
   count: number;
   googleCount: number;
   distribution: { stars: number; count: number }[];
+  /** YYYY-MM-DD the rating was read on, for a number that does not update itself. */
+  readOn?: string;
 };
 
 /**
@@ -58,7 +60,7 @@ export type RatingSummary = {
  * 2026-12-21. The reviews quoted on the site are a small sample of it, so the
  * headline rating comes from here and not from their average.
  */
-export const GOOGLE_PROFILE_RATING = { average: 4.9, count: 459 } as const;
+export const GOOGLE_PROFILE_RATING = { average: 4.9, count: 459, readOn: "2026-12-21" } as const;
 
 /** The profile rating, shaped for `ReviewSummary`. */
 export function profileRatingSummary(): RatingSummary {
@@ -67,6 +69,7 @@ export function profileRatingSummary(): RatingSummary {
     count: GOOGLE_PROFILE_RATING.count,
     googleCount: GOOGLE_PROFILE_RATING.count,
     distribution: [],
+    readOn: GOOGLE_PROFILE_RATING.readOn,
   };
 }
 

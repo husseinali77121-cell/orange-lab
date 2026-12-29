@@ -15,6 +15,8 @@ export type TestItem = {
   turnaround: string;
   preparation: string;
   popular: boolean;
+  /** No fasting, but the patient still has something to do first (timing, cup, medicine). */
+  needsPrep?: true;
   keywords: string;
   sortOrder: number;
 };
@@ -34,7 +36,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم",
     preparation: "لا يحتاج صيام. بلّغنا لو بتاخد أدوية أو مكملات، ولو عندك حرارة أو برد حديث.",
     popular: true,
-    keywords: "صورة دم كاملة cbc blood picture دم هيموجلوبين صفائح كرات بيضاء",
+    keywords: "صورة دم كاملة cbc blood picture دم هيموجلوبين صفائح كرات بيضاء hb hgb haemoglobin hemoglobin wbc rbc platelets plt انيميا هيموغلوبين",
     sortOrder: 1,
   },
   {
@@ -49,7 +51,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم",
     preparation: "لا يحتاج صيام – تقدر تعمله في أي وقت من مواعيد المعمل. بيوضح متوسط السكر في آخر 2–3 شهور.",
     popular: true,
-    keywords: "السكر التراكمي hba1c a1c سكر تراكمي ضبط السكر",
+    keywords: "السكر التراكمي hba1c a1c سكر تراكمي ضبط السكر hb a1c تراكمى",
     sortOrder: 2,
   },
   {
@@ -64,7 +66,8 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم – اليوم التالي",
     preparation: "لا يحتاج صيام. يفضل السحب صباحاً. لو بتاخد علاج الغدة: اسحب العينة قبل جرعة اليوم وخدها بعد السحب على طول، وما توقفش العلاج من نفسك. لو بتاخد بيوتين بلّغنا.",
     popular: true,
-    keywords: "الغدة الدرقية thyroid tsh ft4 ft3 هرمونات غدة",
+    needsPrep: true,
+    keywords: "الغدة الدرقية thyroid tsh ft4 ft3 هرمونات غدة t3 t4 free t3 free t4 غده درقيه خمول نشاط",
     sortOrder: 3,
   },
   {
@@ -79,7 +82,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم – اليوم التالي",
     preparation: "لا يحتاج صيام.",
     popular: true,
-    keywords: "فيتامين د دال vitamin d vit d d3 عظام",
+    keywords: "فيتامين د د3 دال vitamin d vit d d3 عظام دي vitd 25oh 25 oh فايتامين",
     sortOrder: 4,
   },
   {
@@ -94,7 +97,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم",
     preparation: "لا يحتاج صيام عادةً، ولو طبيبك طلب صيام التزم بتعليماته.",
     popular: true,
-    keywords: "وظائف الكبد liver alt ast bilirubin albumin كبد",
+    keywords: "وظائف الكبد liver alt ast bilirubin albumin كبد sgpt sgot gpt got alp انزيمات صفرا الصفراء بيليروبين البومين lft",
     sortOrder: 5,
   },
   {
@@ -109,7 +112,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم",
     preparation: "لا يحتاج صيام غالباً. اشرب مياه قبل السحب إلا لو طبيبك منع.",
     popular: true,
-    keywords: "وظائف الكلى kidney creatinine urea uric egfr كلى",
+    keywords: "وظائف الكلى kidney creatinine urea uric egfr كلى كرياتينين كرياتنين يوريا بولينا يوريك حمض اليوريك نقرس gfr kft",
     sortOrder: 6,
   },
   {
@@ -123,9 +126,9 @@ export const TEST_SEED: TestSeed[] = [
     sample: "دم",
     turnaround: "نفس اليوم",
     preparation:
-      "يفضل صيام 10–12 ساعة (مياه وأدويتك فقط)، أو من غير صيام لو طبيبك سمح. تجنب الوجبات الدسمة جداً اليوم اللي قبل التحليل.",
+      "يفضل صيام 10–12 ساعة (مياه بس)، أو من غير صيام لو طبيبك سمح. أدويتك المعتادة عادي، إلا الأنسولين وأدوية السكر: اسأل طبيبك عنها الأول. تجنب الوجبات الدسمة جداً اليوم اللي قبل التحليل.",
     popular: true,
-    keywords: "صورة الدهون lipid cholesterol hdl ldl triglycerides كوليسترول دهون ثلاثية",
+    keywords: "صورة الدهون lipid cholesterol hdl ldl triglycerides كوليسترول دهون ثلاثية كولسترول كوليستيرول ليبيد دهنيات تراي جليسريد tg chol",
     sortOrder: 7,
   },
   {
@@ -141,7 +144,8 @@ export const TEST_SEED: TestSeed[] = [
     preparation:
       "لا يحتاج صيام. اجمع أول بول في الصباح من وسط البول في كوب معقم، قبل بدء المضاد الحيوي. سلّمها للمعمل خلال ساعة – ولو هتتأخر حطها في التلاجة (مش الفريزر) وسلّمها في نفس اليوم وبلّغنا بميعاد أخدها.",
     popular: true,
-    keywords: "مزرعة بول urine culture sensitivity حساسية ميكروب التهابات مسالك",
+    needsPrep: true,
+    keywords: "مزرعة بول urine culture sensitivity حساسية ميكروب التهابات مسالك c/s مزارع",
     sortOrder: 8,
   },
   {
@@ -157,7 +161,7 @@ export const TEST_SEED: TestSeed[] = [
     preparation:
       "صيام 8–10 ساعات (مياه فقط) للسكر الصائم. السكر الفاطر بيتسحب بعد الأكل بساعتين من أول لقمة.",
     popular: false,
-    keywords: "سكر صائم فاطر fbs ppbs fasting sugar جلوكوز",
+    keywords: "سكر صائم فاطر fbs ppbs fasting sugar جلوكوز صايم فطار glucose pp",
     sortOrder: 9,
   },
   {
@@ -172,7 +176,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم – اليوم التالي",
     preparation: "يفضل سحب صباحي وصيام للحديد. بلّغنا لو بتاخد مكملات حديد.",
     popular: false,
-    keywords: "حديد ferritin iron مخزون حديد انيميا",
+    keywords: "حديد ferritin iron مخزون حديد انيميا فيريتين فرتين فيرتين fe مخزون الحديد",
     sortOrder: 10,
   },
   {
@@ -187,7 +191,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم – اليوم التالي",
     preparation: "التوقيت حسب يوم الدورة اللي يحدده طبيبك. لا يحتاج صيام غالباً – اسألنا وقت الحجز.",
     popular: false,
-    keywords: "هرمونات انثوية fsh lh prolactin برولاكتين دورة تبويض",
+    keywords: "هرمونات انثوية fsh lh prolactin برولاكتين دورة تبويض هرمون اللبن الحليب خصوبة",
     sortOrder: 11,
   },
   {
@@ -202,7 +206,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم – اليوم التالي",
     preparation: "صيام 8–10 ساعات (مياه فقط).",
     popular: false,
-    keywords: "انسولين مقاومة الانسولين insulin homa-ir تكيس",
+    keywords: "انسولين مقاومة الانسولين insulin homa-ir تكيس homa ir انسولين صايم",
     sortOrder: 12,
   },
   {
@@ -217,7 +221,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم – اليوم التالي",
     preparation: "لا يحتاج صيام. لو بتاخد حقن أو مكملات ب12 بلّغنا.",
     popular: false,
-    keywords: "فيتامين ب12 vitamin b12 اعصاب",
+    keywords: "فيتامين ب12 vitamin b12 اعصاب b 12 بي 12 cobalamin فايتامين",
     sortOrder: 13,
   },
   {
@@ -232,7 +236,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم",
     preparation: "لا يحتاج صيام.",
     popular: false,
-    keywords: "سرعة ترسيب بروتين سي crp esr التهابات مناعة",
+    keywords: "سرعة ترسيب بروتين سي crp esr التهابات مناعة سي ار بي",
     sortOrder: 14,
   },
   {
@@ -247,7 +251,8 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم",
     preparation: "أول بول في الصباح – من وسط البول – في علبة نظيفة، وسلّمه للمعمل خلال ساعة.",
     popular: false,
-    keywords: "تحليل بول urine analysis صديد زلال بول كامل",
+    needsPrep: true,
+    keywords: "تحليل بول urine analysis صديد زلال بول كامل املاح urinalysis",
     sortOrder: 15,
   },
   {
@@ -263,7 +268,8 @@ export const TEST_SEED: TestSeed[] = [
     preparation:
       "عينة حديثة في علبة نظيفة. بلّغنا لو بتاخد مضاد حيوي أو علاج ديدان (طفيليات) في آخر أسبوعين.",
     popular: false,
-    keywords: "تحليل براز stool analysis طفيليات ديدان",
+    needsPrep: true,
+    keywords: "تحليل براز stool analysis طفيليات ديدان براز كامل",
     sortOrder: 16,
   },
   {
@@ -278,7 +284,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم – اليوم التالي",
     preparation: "لا يحتاج صيام.",
     popular: false,
-    keywords: "فيروسات الكبد hepatitis hbsag hcv ab بي وسي",
+    keywords: "فيروسات الكبد hepatitis hbsag hcv ab بي وسي فيروس سي فيروس بي virus c b hbs",
     sortOrder: 17,
   },
   {
@@ -293,7 +299,8 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "3–5 أيام",
     preparation: "الأفضل السحب قبل بداية المضاد الحيوي. بلّغنا لو عندك حرارة وقت الحجز.",
     popular: false,
-    keywords: "مزرعة دم blood culture حساسية حمى تيفود",
+    needsPrep: true,
+    keywords: "مزرعة دم blood culture حساسية حمى تيفود تسمم الدم",
     sortOrder: 18,
   },
   {
@@ -308,7 +315,7 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم",
     preparation: "يفضل صيام. بلّغنا لو بتاخد فيتامين د أو كالسيوم.",
     popular: false,
-    keywords: "الكالسيوم calcium عظام",
+    keywords: "الكالسيوم calcium عظام كالسيوم ca",
     sortOrder: 19,
   },
   {
@@ -323,10 +330,20 @@ export const TEST_SEED: TestSeed[] = [
     turnaround: "نفس اليوم",
     preparation: "لا يحتاج صيام.",
     popular: false,
-    keywords: "الكهارل صوديوم بوتاسيوم كلوريد electrolytes na k cl",
+    keywords: "الكهارل صوديوم بوتاسيوم كلوريد electrolytes na k cl املاح الدم ملح sodium potassium chloride",
     sortOrder: 20,
   },
 ];
+
+/** The text the test search looks in, the same in the catalogue and in the booking. */
+export function testSearchText(test: Pick<TestItem, "nameAr" | "nameEn" | "keywords" | "category">) {
+  return `${test.nameAr} ${test.nameEn} ${test.keywords} ${test.category}`;
+}
+
+/** Fasting tests: the ones that show the diabetes warning and suit a morning draw. */
+export function isFastingTest(test: Pick<TestItem, "fasting">) {
+  return test.fasting === "required" || test.fasting === "recommended";
+}
 
 export type FaqItem = { id: number; question: string; answer: string; sortOrder: number };
 export type FaqSeed = Omit<FaqItem, "id">;
@@ -364,7 +381,7 @@ export const FAQ_SEED: FaqSeed[] = [
   {
     question: "هل لازم أصوم؟",
     answer:
-      "حسب التحليل: السكر الصائم محتاج صيام 8–10 ساعات، وصورة الدهون يفضل لها صيام 10–12 ساعة أو حسب طلب الطبيب، والسكر التراكمي والغدة وفيتامين د وصورة الدم مش محتاجين. شوف صفحة تعليمات قبل التحليل.",
+      "حسب التحليل: السكر الصائم محتاج صيام 8–10 ساعات، وصورة الدهون يفضل لها صيام 10–12 ساعة أو حسب طلب الطبيب، والسكر التراكمي والغدة وفيتامين د وصورة الدم مش محتاجين. الصيام يعني مياه بس. ولو بتاخد أنسولين أو دوا سكر: اسأل طبيبك عن الجرعة قبل ما تصوم، واحجز أول ميعاد الصبح. شوف صفحة تعليمات قبل التحليل.",
     sortOrder: 6,
   },
   {
@@ -397,14 +414,20 @@ export type PrepSeed = Omit<PrepItem, "id">;
 
 export const PREP_SEED: PrepSeed[] = [
   { testName: "سكر صائم", testNameEn: "FBS", instruction: "صيام 8–10 ساعات (ماء فقط)", sortOrder: 1 },
+  {
+    testName: "سكر فاطر",
+    testNameEn: "PPBS",
+    instruction: "بعد الأكل بساعتين من أول لقمة",
+    sortOrder: 1,
+  },
   { testName: "سكر تراكمي", testNameEn: "HbA1c", instruction: "لا يحتاج صيام", sortOrder: 2 },
   {
     testName: "صورة دهون",
     testNameEn: "Lipid profile",
-    instruction: "يفضل صيام 10–12 ساعة: ماء وأدويتك فقط – أو من غير صيام لو طبيبك سمح",
+    instruction: "يفضل صيام 10–12 ساعة (مياه بس) – أو من غير صيام لو طبيبك سمح. أدوية السكر والأنسولين: اسأل طبيبك الأول",
     sortOrder: 3,
   },
-  { testName: "أنسولين صائم", testNameEn: "Insulin / HOMA-IR", instruction: "صيام 8–10 ساعات", sortOrder: 4 },
+  { testName: "أنسولين صائم", testNameEn: "Insulin / HOMA-IR", instruction: "صيام 8–10 ساعات (ماء فقط)", sortOrder: 4 },
   { testName: "وظائف الغدة الدرقية", testNameEn: "TSH · FT4 · FT3", instruction: "لا يحتاج صيام – يفضل صباحاً وقبل جرعة علاج الغدة", sortOrder: 5 },
   { testName: "فيتامين د", testNameEn: "25-OH Vitamin D", instruction: "لا يحتاج صيام", sortOrder: 6 },
   { testName: "فيتامين ب12", testNameEn: "Vitamin B12", instruction: "لا يحتاج صيام", sortOrder: 7 },
@@ -445,6 +468,27 @@ export const PREP_SEED: PrepSeed[] = [
     instruction: "الأفضل قبل بداية المضاد الحيوي – بلّغنا لو عندك حرارة",
     sortOrder: 14,
   },
+  {
+    testName: "تحليل بول كامل",
+    testNameEn: "Urine analysis",
+    instruction: "لا يحتاج صيام – أول بول في الصباح، وسط البول، علبة نظيفة، ويوصل المعمل خلال ساعة",
+    sortOrder: 15,
+  },
+  {
+    testName: "تحليل براز",
+    testNameEn: "Stool analysis",
+    instruction: "لا يحتاج صيام – عينة حديثة في علبة نظيفة. بلّغنا لو أخدت مضاد حيوي أو علاج ديدان في آخر أسبوعين",
+    sortOrder: 16,
+  },
+  {
+    testName: "وظائف الكبد",
+    testNameEn: "ALT · AST · ALP · Bilirubin · Albumin",
+    instruction: "لا يحتاج صيام عادةً – ولو طبيبك طلب صيام التزم بتعليماته",
+    sortOrder: 17,
+  },
+  { testName: "الكهارل", testNameEn: "Na · K · Cl", instruction: "لا يحتاج صيام", sortOrder: 18 },
+  { testName: "سرعة الترسيب وبروتين سي", testNameEn: "ESR · CRP", instruction: "لا يحتاج صيام", sortOrder: 19 },
+  { testName: "فيروسات الكبد", testNameEn: "HBsAg · HCV Ab", instruction: "لا يحتاج صيام", sortOrder: 20 },
 ];
 
 export type ReviewItem = {
@@ -556,7 +600,8 @@ export const HOME_VISIT_DETAILS = [
 export const HOME_VISIT_TIPS = [
   "لو التحليل محتاج صيام (زي السكر الصائم والدهون) احجز ميعاد صباحي بدري.",
   "جهّز الروشتة أو صورة منها.",
-  "اشرب مياه عادي – المياه مش بتكسر الصيام.",
+  "اشرب مياه عادي – المياه مش بتكسر الصيام. الشاي والقهوة واللبان والسجاير لأ.",
+  "مريض سكر؟ اسأل طبيبك عن جرعة الأنسولين أو الدوا قبل ما تصوم، وجهّز فطارك عشان تاكل بعد السحب على طول.",
   "بلغنا بأدويتك المعتادة.",
 ];
 

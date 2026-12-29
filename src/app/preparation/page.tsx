@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { WhatsAppIcon } from "@/components/Icons";
 import { getPrepGuides } from "@/lib/data";
-import { BOOKING_URL, GENERAL_PREP_RULES, WA, waLink } from "@/lib/site";
+import { BOOKING_URL, DIABETES_FASTING, GENERAL_PREP_RULES, WA, waLink } from "@/lib/site";
 
 
 const pageTitle = "تعليمات قبل التحليل: هل يحتاج صيام؟";
@@ -50,6 +50,17 @@ export default async function PreparationPage() {
               </li>
             ))}
           </ul>
+          <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-amber-900">
+            <h3 className="font-extrabold">⚠️ مريض سكر وهتصوم؟</h3>
+            <ul className="space-y-2 text-[14px] font-semibold">
+              {DIABETES_FASTING.map((rule) => (
+                <li key={rule} className="flex gap-2">
+                  <span aria-hidden="true">•</span>
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <a
             href={waLink(`${WA.ask}محتاج أعرف تعليمات التحضير`)}
             target="_blank"
