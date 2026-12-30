@@ -122,11 +122,11 @@ export const TEST_SEED: TestSeed[] = [
     category: "دهون",
     icon: "🧈",
     fasting: "recommended",
-    fastingNote: "صيام 10–12 ساعة يفضل",
+    fastingNote: "صيام 9–12 ساعة يفضل",
     sample: "دم",
     turnaround: "نفس اليوم",
     preparation:
-      "يفضل صيام 10–12 ساعة (مياه بس)، أو من غير صيام لو طبيبك سمح. أدويتك المعتادة عادي، إلا الأنسولين وأدوية السكر: اسأل طبيبك عنها الأول. تجنب الوجبات الدسمة جداً اليوم اللي قبل التحليل.",
+      "يفضل صيام 9–12 ساعة (مياه بس)، أو من غير صيام لو طبيبك سمح. أدويتك المعتادة عادي، إلا الأنسولين وأدوية السكر: اسأل طبيبك عنها الأول. تجنب الوجبات الدسمة جداً اليوم اللي قبل التحليل.",
     popular: true,
     keywords: "صورة الدهون lipid cholesterol hdl ldl triglycerides كوليسترول دهون ثلاثية كولسترول كوليستيرول ليبيد دهنيات تراي جليسريد tg chol",
     sortOrder: 7,
@@ -155,11 +155,11 @@ export const TEST_SEED: TestSeed[] = [
     category: "سكر",
     icon: "🧪",
     fasting: "required",
-    fastingNote: "يحتاج صيام 8–10 ساعات للصائم",
+    fastingNote: "يحتاج صيام 8–12 ساعة للصائم",
     sample: "دم",
     turnaround: "نفس اليوم",
     preparation:
-      "صيام 8–10 ساعات (مياه فقط) للسكر الصائم. السكر الفاطر بيتسحب بعد الأكل بساعتين من أول لقمة.",
+      "صيام 8–12 ساعة (مياه فقط) للسكر الصائم. السكر الفاطر بيتسحب بعد الأكل بساعتين من أول لقمة.",
     popular: false,
     keywords: "سكر صائم فاطر fbs ppbs fasting sugar جلوكوز صايم فطار glucose pp",
     sortOrder: 9,
@@ -201,10 +201,10 @@ export const TEST_SEED: TestSeed[] = [
     category: "سكر",
     icon: "💉",
     fasting: "required",
-    fastingNote: "صيام 8–10 ساعات",
+    fastingNote: "صيام 8–12 ساعة",
     sample: "دم",
     turnaround: "نفس اليوم – اليوم التالي",
-    preparation: "صيام 8–10 ساعات (مياه فقط).",
+    preparation: "صيام 8–12 ساعة (مياه فقط).",
     popular: false,
     keywords: "انسولين مقاومة الانسولين insulin homa-ir تكيس homa ir انسولين صايم",
     sortOrder: 12,
@@ -381,7 +381,7 @@ export const FAQ_SEED: FaqSeed[] = [
   {
     question: "هل لازم أصوم؟",
     answer:
-      "حسب التحليل: السكر الصائم محتاج صيام 8–10 ساعات، وصورة الدهون يفضل لها صيام 10–12 ساعة أو حسب طلب الطبيب، والسكر التراكمي والغدة وفيتامين د وصورة الدم مش محتاجين. الصيام يعني مياه بس. ولو بتاخد أنسولين أو دوا سكر: اسأل طبيبك عن الجرعة قبل ما تصوم، واحجز أول ميعاد الصبح. شوف صفحة تعليمات قبل التحليل.",
+      "حسب التحليل: السكر الصائم محتاج صيام 8–12 ساعة، وصورة الدهون يفضل لها صيام 9–12 ساعة أو حسب طلب الطبيب، والسكر التراكمي والغدة وفيتامين د وصورة الدم مش محتاجين. الصيام يعني مياه بس. ولو بتاخد أنسولين أو دوا سكر: اسأل طبيبك عن الجرعة قبل ما تصوم، واحجز أول ميعاد الصبح. شوف صفحة تعليمات قبل التحليل.",
     sortOrder: 6,
   },
   {
@@ -413,7 +413,7 @@ export type PrepItem = { id: number; testName: string; testNameEn: string; instr
 export type PrepSeed = Omit<PrepItem, "id">;
 
 export const PREP_SEED: PrepSeed[] = [
-  { testName: "سكر صائم", testNameEn: "FBS", instruction: "صيام 8–10 ساعات (ماء فقط)", sortOrder: 1 },
+  { testName: "سكر صائم", testNameEn: "FBS", instruction: "صيام 8–12 ساعة (ماء فقط)", sortOrder: 1 },
   {
     testName: "سكر فاطر",
     testNameEn: "PPBS",
@@ -424,10 +424,10 @@ export const PREP_SEED: PrepSeed[] = [
   {
     testName: "صورة دهون",
     testNameEn: "Lipid profile",
-    instruction: "يفضل صيام 10–12 ساعة (مياه بس) – أو من غير صيام لو طبيبك سمح. أدوية السكر والأنسولين: اسأل طبيبك الأول",
+    instruction: "يفضل صيام 9–12 ساعة (مياه بس) – أو من غير صيام لو طبيبك سمح. أدوية السكر والأنسولين: اسأل طبيبك الأول",
     sortOrder: 3,
   },
-  { testName: "أنسولين صائم", testNameEn: "Insulin / HOMA-IR", instruction: "صيام 8–10 ساعات (ماء فقط)", sortOrder: 4 },
+  { testName: "أنسولين صائم", testNameEn: "Insulin / HOMA-IR", instruction: "صيام 8–12 ساعة (ماء فقط)", sortOrder: 4 },
   { testName: "وظائف الغدة الدرقية", testNameEn: "TSH · FT4 · FT3", instruction: "لا يحتاج صيام – يفضل صباحاً وقبل جرعة علاج الغدة", sortOrder: 5 },
   { testName: "فيتامين د", testNameEn: "25-OH Vitamin D", instruction: "لا يحتاج صيام", sortOrder: 6 },
   { testName: "فيتامين ب12", testNameEn: "Vitamin B12", instruction: "لا يحتاج صيام", sortOrder: 7 },

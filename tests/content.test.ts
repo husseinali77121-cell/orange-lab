@@ -52,12 +52,15 @@ test("fasting: which tests need it, and for how long", () => {
   const seed = (slug: string) => TEST_SEED.find((item) => item.slug === slug)!;
   const prep = (en: string) => PREP_SEED.find((item) => item.testNameEn.startsWith(en))!.instruction;
   for (const text of [seed("fbs-ppbs").preparation, seed("insulin-homa").preparation, prep("FBS"), prep("Insulin"), TEST_PAGES.hba1c.prepare.join()]) {
-    assert.match(text, /صيام 8–10 ساعات/);
+    assert.match(text, /صيام 8–12 ساعة/);
   }
-  for (const slug of ["fbs-ppbs", "insulin-homa"]) assert.match(seed(slug).fastingNote, /صيام 8–10 ساعات/);
+  for (const slug of ["fbs-ppbs", "insulin-homa"]) assert.match(seed(slug).fastingNote, /صيام 8–12 ساعة/);
   for (const text of [seed("lipid-profile").preparation, seed("lipid-profile").fastingNote, prep("Lipid"), TEST_PAGES["lipid-profile"].prepare.join()]) {
-    assert.match(text, /10–12 ساعة/);
+    assert.match(text, /9–12 ساعة/);
   }
+  // One figure per test everywhere, the same as the price list app
+  const all = JSON.stringify([TEST_SEED, PREP_SEED, FAQ_SEED, TEST_PAGES, GENERAL_PREP_RULES, HOME_VISIT_TIPS]);
+  assert.deepEqual([...new Set(all.match(/\d+–\d+ (?:ساعة|ساعات)/g))].sort(), ["8–12 ساعة", "9–12 ساعة"]);
   assert.match(prep("PPBS"), /ساعتين من أول لقمة/);
 });
 
