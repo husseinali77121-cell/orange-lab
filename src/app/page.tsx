@@ -244,10 +244,10 @@ export default async function HomePage() {
         <div className="wrap grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <figure className="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-[28px] border border-white bg-white p-2 shadow-[0_30px_60px_-45px_rgba(201,80,12,0.8)]">
             <Image
-              src={asset("/img/dr-hussein-ali.webp")}
-              alt="د. حسين علي – أخصائي التحاليل الطبية في معمل أورانج، فرع لاسيتيه مول"
-              width={900}
-              height={744}
+              src={asset("/img/lab-interior.webp")}
+              alt="مكتب الاستقبال ويافطة أورانج جوه المعمل – فرع لاسيتيه مول"
+              width={620}
+              height={513}
               sizes="(max-width: 1024px) 80vw, 360px"
               className="h-auto w-full rounded-[22px] object-cover"
             />
