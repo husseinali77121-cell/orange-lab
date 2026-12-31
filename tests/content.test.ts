@@ -159,12 +159,35 @@ test("guide: the tests people ask for most are in it", () => {
 
 test("guide: a test the lab wrote no instruction for never says it needs no fasting", () => {
   const asked = TEST_SEED.filter((item) => item.fasting === "ask");
-  assert.ok(asked.length > 15);
+  // Dr. Hussein's answer of 31 Dec 2026: 17 need no fasting, and these stay confirmed at booking
+  assert.deepEqual(asked.map((item) => item.slug).sort(), [
+    "cortisol", "h-pylori", "magnesium-zinc", "occult-blood", "pancreas", "psa", "pth", "testosterone",
+  ]);
   for (const item of asked) {
     assert.doesNotMatch(item.preparation + item.fastingNote, /لا يحتاج|مش محتاج/, item.slug);
     if (!item.needsPrep) assert.match(item.preparation, /بنأكد لك/, item.slug);
   }
   assert.doesNotMatch(FASTING_META.ask.label, /لا يحتاج/);
+});
+
+test("guide: the 17 tests that need no fasting say so everywhere, and still ask about medicines", () => {
+  const free = [
+    "pregnancy", "tumor-markers", "blood-group", "coagulation", "g6pd", "hb-electrophoresis", "rheumatoid", "asot",
+    "typhoid-brucella", "hiv", "syphilis", "toxoplasma", "ige", "celiac", "amh", "microalbumin", "calprotectin",
+  ];
+  assert.equal(new Set(free).size, 17);
+  for (const slug of free) {
+    const item = TEST_SEED.find((test) => test.slug === slug)!;
+    assert.equal(item.fasting, "none", slug);
+    assert.equal(item.fastingNote, "لا يحتاج صيام", slug);
+    assert.match(item.preparation, /^لا يحتاج صيام\. بلّغنا بأدويتك المعتادة/, slug);
+    assert.ok(!isFastingTest(item), slug);
+    const row = PREP_SEED.find((line) => line.testNameEn.split(" · ").includes(item.nameEn.split(" · ")[0]));
+    assert.match(row?.instruction ?? "", /^لا يحتاج صيام/, slug);
+  }
+  for (const slug of ["microalbumin", "calprotectin"]) {
+    assert.match(TEST_SEED.find((test) => test.slug === slug)!.preparation, /طريقة أخد العينة وقت الحجز/);
+  }
 });
 
 test("the fasting reminder speaks of the visit that was chosen", () => {
