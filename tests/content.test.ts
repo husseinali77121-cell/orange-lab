@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { FASTING_META, matchesSearch } from "../src/lib/booking.ts";
+import { FASTING_META, fastingTimeNote, matchesSearch, slotsFor } from "../src/lib/booking.ts";
 import { FAQ_SEED, HOME_VISIT_TIPS, PREP_SEED, TEST_SEED, isFastingTest, testSearchText } from "../src/lib/content.ts";
 import { DIABETES_FASTING, DIABETES_FASTING_SHORT, GENERAL_PREP_RULES, SITE, telLink, waLink } from "../src/lib/site.ts";
 import { TEST_PAGES } from "../src/lib/test-pages.ts";
@@ -30,7 +30,12 @@ test("search: short codes do not land inside other words", () => {
   assert.deepEqual(find("AST"), ["liver-function"]); // not fASTing
   assert.deepEqual(find("ALT"), ["liver-function"]);
   assert.deepEqual(find("ANA"), []); // not ANAlysis
-  for (const query of ["PSA", "PT", "SMA", "ASMA", "vitamin c", "beta hcg"]) assert.deepEqual(find(query), [], query);
+  for (const query of ["SMA", "ASMA", "vitamin c", "CMV"]) assert.deepEqual(find(query), [], query);
+  // These joined the guide on 31 Dec 2026: each finds its own test and nothing else
+  assert.equal(find("PT")[0], "coagulation"); // the start of PTH too, after it
+  for (const [query, slug] of [["PSA", "psa"], ["beta hcg", "pregnancy"], ["RF", "rheumatoid"], ["AFP", "tumor-markers"]]) {
+    assert.deepEqual(find(query), [slug], query);
+  }
   assert.deepEqual(find("فيتامين د"), ["vitamin-d"]);
 });
 
@@ -38,7 +43,7 @@ test("fasting: which tests need it, and for how long", () => {
   const rule = Object.fromEntries(TEST_SEED.map((item) => [item.slug, item.fasting]));
   assert.deepEqual(
     Object.keys(rule).filter((slug) => rule[slug] === "required").sort(),
-    ["fbs-ppbs", "insulin-homa"],
+    ["fbs-ppbs", "glucose-tolerance", "insulin-homa"],
   );
   assert.deepEqual(
     Object.keys(rule).filter((slug) => rule[slug] === "recommended").sort(),
@@ -47,7 +52,7 @@ test("fasting: which tests need it, and for how long", () => {
   assert.equal(rule["female-hormones"], "doctor");
   for (const item of TEST_SEED) {
     if (item.fasting === "none") assert.doesNotMatch(item.preparation, /^(يفضل )?صيام/, item.slug);
-    assert.equal(FASTING_META[item.fasting].warn, item.fasting !== "none");
+    assert.equal(FASTING_META[item.fasting].warn, item.fasting !== "none" && item.fasting !== "ask");
   }
   const seed = (slug: string) => TEST_SEED.find((item) => item.slug === slug)!;
   const prep = (en: string) => PREP_SEED.find((item) => item.testNameEn.startsWith(en))!.instruction;
@@ -89,7 +94,7 @@ test("diabetes: no page tells a fasting patient to take the medicine as usual", 
   assert.match(DIABETES_FASTING.join(" "), /أقل من 70/);
   assert.match(DIABETES_FASTING.join(" "), /أول ميعاد/);
   // The booking and the catalogue show it with every fasting test
-  assert.deepEqual(TEST_SEED.filter(isFastingTest).length, 5);
+  assert.deepEqual(TEST_SEED.filter(isFastingTest).length, 6);
   for (const file of ["BookingForm", "TestsExplorer"]) {
     assert.match(readFileSync(new URL(`../src/components/${file}.tsx`, import.meta.url), "utf8"), /\{DIABETES_FASTING_SHORT\}/);
   }
@@ -106,9 +111,11 @@ test("other instructions that change a result", () => {
   assert.match(TEST_SEED.find((item) => item.slug === "urine-culture")!.preparation, /معقم/);
 });
 
-test("the preparation table covers every test of the catalogue", () => {
+test("the preparation table covers every test that has an instruction, and says what to do about the others", () => {
   const table = PREP_SEED.map((item) => item.testNameEn).join(" · ").toLowerCase();
+  assert.ok(PREP_SEED.some((item) => item.testName === "أي تحليل تاني" && /كلّمنا/.test(item.instruction)));
   for (const item of TEST_SEED) {
+    if (item.fasting === "ask" && !item.needsPrep) continue;
     const first = item.nameEn.split(/\s*[·–&]\s*/)[0].toLowerCase().replace(/^25-oh /, "");
     assert.ok(table.includes(first), `${item.slug}: ${first}`);
   }
@@ -133,4 +140,39 @@ test("the lab's number, everywhere it is used", () => {
   assert.equal(SITE.phoneDisplay.replace(/\s/g, ""), "01032847185");
   assert.equal(waLink("أ ب"), `https://wa.me/201032847185?text=${encodeURIComponent("أ ب")}`);
   assert.match(FAQ_SEED.map((item) => item.answer).join(), /01032847185/);
+});
+
+test("guide: the tests people ask for most are in it", () => {
+  const expected: [string, string][] = [
+    ["حمل", "pregnancy"], ["تحليل حمل رقمي", "pregnancy"], ["جرثومة المعدة", "h-pylori"], ["جرثومه المعده", "h-pylori"], ["H pylori", "h-pylori"],
+    ["PSA", "psa"], ["البروستاتا", "psa"], ["فصيلة دم", "blood-group"], ["فصيله الدم", "blood-group"], ["سيولة", "coagulation"], ["d-dimer", "coagulation"],
+    ["السائل المنوي", "semen"], ["روماتويد", "rheumatoid"], ["ايدز", "hiv"], ["دلالات اورام", "tumor-markers"], ["مخزون المبيض", "amh"],
+    ["تيفود", "typhoid-brucella"], ["انيميا الفول", "g6pd"], ["كورتيزول", "cortisol"], ["زنك", "magnesium-zinc"], ["قطط", "toxoplasma"],
+    ["منحنى السكر", "glucose-tolerance"], ["دم خفي", "occult-blood"], ["حساسية القمح", "celiac"], ["مزرعة حلق", "other-cultures"],
+  ];
+  for (const [query, slug] of expected) assert.ok(find(query).includes(slug), `${query} -> ${find(query)}`);
+  // The everyday searches of the first twenty are not crowded by the new ones
+  assert.deepEqual(find("فيتامين د"), ["vitamin-d"]);
+  assert.deepEqual(find("cbc"), ["cbc"]);
+  assert.equal(find("الغدة الدرقية")[0], "thyroid"); // the parathyroid is another gland, and comes after it
+});
+
+test("guide: a test the lab wrote no instruction for never says it needs no fasting", () => {
+  const asked = TEST_SEED.filter((item) => item.fasting === "ask");
+  assert.ok(asked.length > 15);
+  for (const item of asked) {
+    assert.doesNotMatch(item.preparation + item.fastingNote, /لا يحتاج|مش محتاج/, item.slug);
+    if (!item.needsPrep) assert.match(item.preparation, /بنأكد لك/, item.slug);
+  }
+  assert.doesNotMatch(FASTING_META.ask.label, /لا يحتاج/);
+});
+
+test("the fasting reminder speaks of the visit that was chosen", () => {
+  const [morning, afternoon] = [slotsFor("home")[0], slotsFor("home")[2]];
+  assert.match(fastingTimeNote("lab", morning), /تيجي/);
+  assert.doesNotMatch(fastingTimeNote("home", morning), /تيجي/);
+  assert.match(fastingTimeNote("home", morning), /زيارة/);
+  for (const type of ["lab", "home"] as const) assert.match(fastingTimeNote(type, afternoon), /متأخر على الصيام/);
+  const form = readFileSync(new URL("../src/components/BookingForm.tsx", import.meta.url), "utf8");
+  assert.equal(form.match(/<FastingReminder [^>]*type=/g)!.length, 2);
 });

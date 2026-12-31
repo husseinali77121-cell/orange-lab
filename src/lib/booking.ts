@@ -38,6 +38,14 @@ export function isLateForFasting(slot: string): boolean {
   return slot === TIME_SLOTS[1] || slot === TIME_SLOTS[2];
 }
 
+/** What the fasting reminder says about the time: a home visit is not told to come to the branch. */
+export function fastingTimeNote(serviceType: ServiceType, slot: string): string {
+  if (isLateForFasting(slot)) return "الميعاد اللي اخترته متأخر على الصيام – الصباحي أريح لك.";
+  return serviceType === "home"
+    ? "الأفضل تختار زيارة الصبح بدري وتكون صايم من بالليل."
+    : "الأفضل تيجي بدري الصبح وانت صايم من بالليل.";
+}
+
 export type BookingTestRef = { slug: string; nameAr: string };
 
 export type BookingInput = {
@@ -181,11 +189,12 @@ export function buildBookingWhatsAppMessage(
 }
 
 export const FASTING_META: Record<
-  "none" | "recommended" | "required" | "doctor",
+  "none" | "recommended" | "required" | "doctor" | "ask",
   { label: string; classes: string; warn: boolean }
 > = {
   none: { label: "لا يحتاج صيام", classes: "bg-green-50 text-wa border-green-200", warn: false },
   recommended: { label: "يفضل صيام", classes: "bg-amber-50 text-amber-800 border-amber-200", warn: true },
   required: { label: "يحتاج صيام", classes: "bg-orange-50 text-brand-deep border-brand/30", warn: true },
+  ask: { label: "التحضير بنأكده معاك", classes: "bg-slate-50 text-slate-700 border-slate-200", warn: false },
   doctor: { label: "حسب تعليمات الطبيب", classes: "bg-blue-50 text-blue-700 border-blue-200", warn: true },
 };

@@ -10,7 +10,7 @@ import {
   buildBookingWhatsAppMessage,
   SERVICE_LABEL,
   dateProblem,
-  isLateForFasting,
+  fastingTimeNote,
   matchesSearch,
   normalizePhone,
   slotProblem,
@@ -27,7 +27,7 @@ import { AREAS, DIABETES_FASTING_SHORT, WA, waLink } from "@/lib/site";
 type BookingResult = { booking: BookingInput; message: string };
 
 /** What a fasting test asks of the visitor: shown while choosing and again before sending. */
-function FastingReminder({ tests, slot }: { tests: TestItem[]; slot: string }) {
+function FastingReminder({ tests, slot, type }: { tests: TestItem[]; slot: string; type: ServiceType }) {
   const fasting = tests.filter(isFastingTest);
   if (fasting.length === 0) return null;
   return (
@@ -40,11 +40,7 @@ function FastingReminder({ tests, slot }: { tests: TestItem[]; slot: string }) {
           </li>
         ))}
       </ul>
-      <p>
-        {isLateForFasting(slot)
-          ? "الميعاد اللي اخترته متأخر على الصيام – الصباحي أريح لك."
-          : "الأفضل تيجي بدري الصبح وانت صايم من بالليل."}
-      </p>
+      <p>{fastingTimeNote(type, slot)}</p>
       <p>{DIABETES_FASTING_SHORT}</p>
     </div>
   );
@@ -202,7 +198,7 @@ export function BookingForm({
           )}
         </div>
 
-        <FastingReminder tests={selectedTests} slot={booking.preferredSlot} />
+        <FastingReminder tests={selectedTests} slot={booking.preferredSlot} type={booking.serviceType} />
 
         <div className="flex flex-wrap justify-center gap-2.5">
           <a
@@ -477,7 +473,7 @@ export function BookingForm({
 
           {otherTest && <p className="text-[13.5px]">🔎 {otherTest} (مش في قائمة الموقع)</p>}
 
-          <FastingReminder tests={selectedTests} slot={preferredSlot} />
+          <FastingReminder tests={selectedTests} slot={preferredSlot} type={serviceType} />
 
           {prepWarnings.length > 0 && (
             <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] font-semibold text-amber-900">
