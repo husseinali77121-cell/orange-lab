@@ -36,7 +36,7 @@ export function TestsExplorer({
     return tests.filter((test) => {
       if (category !== "الكل" && test.category !== category) return false;
       if (fastingFilter === "none" && test.fasting !== "none") return false;
-      if (fastingFilter === "prep" && test.fasting === "none" && !test.needsPrep) return false;
+      if (fastingFilter === "prep" && (test.fasting === "none" || test.fasting === "ask") && !test.needsPrep) return false;
       return matchesSearch(testSearchText(test), query);
     });
   }, [tests, query, category, fastingFilter]);
